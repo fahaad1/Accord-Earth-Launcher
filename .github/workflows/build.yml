@@ -17,6 +17,8 @@ jobs:
           mkdir -p app/src/main/assets
           curl --fail --location --connect-timeout 10 --max-time 40 'https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/earth_atmos_2048.jpg' -o app/src/main/assets/earth.png
           file app/src/main/assets/earth.png | grep 'JPEG image'
+          curl --fail --location --connect-timeout 10 --max-time 40 'https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/earth_lights_2048.png' -o app/src/main/assets/lights.png
+          file app/src/main/assets/lights.png | grep 'PNG image'
       - run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
