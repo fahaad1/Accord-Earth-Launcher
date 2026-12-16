@@ -1,0 +1,40 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="1100" height="340" viewBox="0 0 1100 340">
+<title>Accord Earth 0.2 • zoom and full Earth layout examples</title>
+<defs>
+  <radialGradient id="sea" cx=".65" cy=".36" r=".71"><stop stop-color="#123458"/><stop offset=".85" stop-color="#07172b"/><stop offset="1" stop-color="#346f9b"/></radialGradient>
+  <clipPath id="cut"><rect width="534" height="288" rx="15"/></clipPath>
+  <g id="globe">
+    <circle r="100" fill="url(#sea)" stroke="#8cdefb" stroke-width=".8"/>
+    <g fill="#416276" opacity=".75">
+      <path d="M-98 -15L-85 -43 -62 -52 -29 -50 -18 -37 3 -34 20 -2 35 2 14 25 3 57 -23 81 -31 62 -37 28 -40 9 -76 12 -92 0Z"/>
+      <path d="M-14 -35L7 -35 29 -20 37 -13 14 -3Z M-88 -47L-64 -76 -41 -90 -30 -72 -21 -89 0 -96 37 -86 70 -62 88 -38 92 -22 81 -17 60 -25 54 -5 47 -5 39 -30 10 -41 -8 -40 -28 -57 -44 -60 -55 -54Z"/>
+      <path d="M20 43L28 36 24 54 19 59Z"/>
+    </g>
+    <g fill="#ffce85"><circle cx="-56" cy="-62" r="1"/><circle cx="-40" cy="-63" r="0.5"/><circle cx="-31" cy="-56" r="0.5"/><circle cx="-8" cy="-35" r="0.5"/><circle cx="13" cy="-28" r="1"/><circle cx="16" cy="-21" r="0.5"/><circle cx="42" cy="-29" r="0.5"/><circle cx="68" cy="-38" r="0.5"/><circle cx="-60" cy="10" r="1"/><circle cx="-73" cy="-65" r="0.5"/><circle cx="-43" cy="-70" r="0.5"/><circle cx="-13" cy="-47" r="0.5"/><circle cx="-9" cy="-39" r="1"/><circle cx="-4" cy="-30" r="0.5"/><circle cx="21" cy="-15" r="0.5"/><circle cx="58" cy="-29" r="0.5"/><circle cx="60" cy="-38" r="1"/><circle cx="-74" cy="5" r="0.5"/><circle cx="-61" cy="-64" r="0.5"/><circle cx="-31" cy="-66" r="0.5"/><circle cx="-28" cy="-56" r="1"/><circle cx="-17" cy="-32" r="0.5"/><circle cx="12" cy="-26" r="0.5"/><circle cx="26" cy="-15" r="0.5"/><circle cx="41" cy="-28" r="1"/><circle cx="59" cy="-32" r="0.5"/><circle cx="-57" cy="2" r="0.5"/><circle cx="-64" cy="-61" r="0.5"/><circle cx="-48" cy="-72" r="1"/><circle cx="-21" cy="-56" r="0.5"/><circle cx="-2" cy="-32" r="0.5"/><circle cx="2" cy="-29" r="0.5"/><circle cx="13" cy="-21" r="1"/><circle cx="54" cy="-19" r="0.5"/><circle cx="69" cy="-34" r="0.5"/><circle cx="-72" cy="4" r="0.5"/><circle cx="-71" cy="-57" r="1"/><circle cx="-31" cy="-70" r="0.5"/><circle cx="-18" cy="-57" r="0.5"/><circle cx="-20" cy="-35" r="0.5"/><circle cx="3" cy="-31" r="1"/><circle cx="30" cy="-21" r="0.5"/><circle cx="49" cy="-29" r="0.5"/><circle cx="53" cy="-28" r="0.5"/><circle cx="-64" cy="9" r="1"/><circle cx="-57" cy="-57" r="0.5"/><circle cx="-43" cy="-72" r="0.5"/><circle cx="-30" cy="-54" r="0.5"/><circle cx="-5" cy="-42" r="1"/><circle cx="11" cy="-23" r="0.5"/><circle cx="14" cy="-23" r="0.5"/><circle cx="44" cy="-25" r="0.5"/><circle cx="70" cy="-29" r="1"/><circle cx="-63" cy="7" r="0.5"/><circle cx="-74" cy="-59" r="0.5"/><circle cx="-40" cy="-65" r="0.5"/><circle cx="-13" cy="-49" r="1"/><circle cx="-12" cy="-34" r="0.5"/><circle cx="-4" cy="-24" r="0.5"/><circle cx="24" cy="-19" r="0.5"/><circle cx="57" cy="-25" r="1"/><circle cx="57" cy="-28" r="0.5"/><circle cx="-73" cy="0" r="0.5"/><circle cx="-59" cy="-67" r="0.5"/><circle cx="-33" cy="-70" r="1"/><circle cx="-30" cy="-50" r="0.5"/><circle cx="-15" cy="-32" r="0.5"/><circle cx="14" cy="-25" r="0.5"/><circle cx="23" cy="-22" r="1"/><circle cx="40" cy="-29" r="0.5"/><circle cx="62" cy="-37" r="0.5"/><circle cx="-57" cy="10" r="0.5"/><circle cx="-67" cy="-60" r="1"/><circle cx="-47" cy="-63" r="0.5"/><circle cx="-18" cy="-53" r="0.5"/><circle cx="-3" cy="-32" r="0.5"/><circle cx="-1" cy="-22" r="1"/><circle cx="15" cy="-24" r="0.5"/><circle cx="56" cy="-19" r="0.5"/><circle cx="67" cy="-28" r="0.5"/><circle cx="-74" cy="2" r="1"/><circle cx="-68" cy="-57" r="0.5"/><circle cx="-30" cy="-63" r="0.5"/><circle cx="-21" cy="-50" r="0.5"/><circle cx="-20" cy="-37" r="1"/><circle cx="6" cy="-30" r="0.5"/><circle cx="30" cy="-17" r="0.5"/><circle cx="46" cy="-28" r="0.5"/><circle cx="54" cy="-33" r="1"/><circle cx="-61" cy="1" r="0.5"/><circle cx="-58" cy="-58" r="0.5"/><circle cx="-45" cy="-68" r="0.5"/><circle cx="-27" cy="-49" r="1"/><circle cx="-3" cy="-38" r="0.5"/><circle cx="9" cy="-22" r="0.5"/><circle cx="12" cy="-16" r="0.5"/><circle cx="47" cy="-29" r="1"/><circle cx="71" cy="-33" r="0.5"/><circle cx="-66" cy="4" r="0.5"/><circle cx="-74" cy="-65" r="0.5"/><circle cx="-37" cy="-69" r="1"/><circle cx="-14" cy="-53" r="0.5"/><circle cx="-15" cy="-41" r="0.5"/><circle cx="-3" cy="-26" r="0.5"/><circle cx="27" cy="-18" r="1"/><circle cx="55" cy="-29" r="0.5"/><circle cx="55" cy="-28" r="0.5"/><circle cx="-71" cy="9" r="0.5"/><circle cx="-57" cy="-59" r="1"/><circle cx="-36" cy="-69" r="0.5"/><circle cx="-31" cy="-57" r="0.5"/><circle cx="-12" cy="-39" r="0.5"/><circle cx="14" cy="-25" r="1"/><circle cx="20" cy="-15" r="0.5"/><circle cx="40" cy="-21" r="0.5"/><circle cx="65" cy="-37" r="0.5"/><circle cx="-58" cy="2" r="1"/><circle cx="-70" cy="-66" r="0.5"/><circle cx="-46" cy="-65" r="0.5"/><circle cx="-15" cy="-57" r="0.5"/><circle cx="-6" cy="-41" r="1"/><circle cx="-3" cy="-22" r="0.5"/><circle cx="17" cy="-24" r="0.5"/><circle cx="58" cy="-28" r="0.5"/><circle cx="64" cy="-29" r="1"/><circle cx="-75" cy="0" r="0.5"/><circle cx="-65" cy="-67" r="0.5"/><circle cx="-30" cy="-67" r="0.5"/><circle cx="-24" cy="-55" r="1"/><circle cx="-19" cy="-37" r="0.5"/><circle cx="9" cy="-32" r="0.5"/><circle cx="28" cy="-15" r="0.5"/><circle cx="43" cy="-21" r="1"/><circle cx="56" cy="-28" r="0.5"/><circle cx="-59" cy="0" r="0.5"/></g>
+  </g>
+</defs>
+<rect width="1100" height="340" rx="16" fill="#111b28"/>
+<g font-family="Arial,sans-serif" text-anchor="middle" fill="white">
+<g transform="translate(8,8)">
+<g clip-path="url(#cut)">
+<rect width="534" height="288" fill="#020509"/>
+<use xlink:href="#globe" transform="translate(417 228) scale(2.28)"/>
+<text x="96" y="42" font-size="26">18:42</text>
+<text x="96" y="86" font-size="12">الأربعاء</text>
+<text x="96" y="103" font-size="12">١٦ ديسمبر ٢٠٢٦</text>
+<text x="96" y="206" font-size="62">0</text>
+<text x="96" y="254" font-size="12" fill="#92cdee">كم/س • GPS</text>
+</g>
+<text x="267" y="317" font-size="15" fill="#a8cce5">تكبير الأرض · العربية</text>
+</g><g transform="translate(558,8)">
+<g clip-path="url(#cut)">
+<rect width="534" height="288" fill="#020509"/>
+<use xlink:href="#globe" transform="translate(363 144) scale(1.325)"/>
+<text x="96" y="42" font-size="26">18:42</text>
+<text x="96" y="86" font-size="12">Wednesday</text>
+<text x="96" y="103" font-size="12">16 December 2026</text>
+<text x="96" y="206" font-size="62">0</text>
+<text x="96" y="254" font-size="12" fill="#92cdee">km/h • GPS</text>
+</g>
+<text x="267" y="317" font-size="15" fill="#a8cce5">Full Earth · English</text>
+</g></g></svg>
