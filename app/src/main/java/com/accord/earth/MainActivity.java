@@ -1,30 +1,184 @@
 package com.accord.earth;
-import android.app.*;import android.os.*;import android.graphics.*;import android.view.*;import android.widget.*;import android.content.*;import android.media.AudioManager;import java.text.SimpleDateFormat;import java.util.*;
-public class MainActivity extends Activity {
-TextView clock,date,prayers,speed; android.location.LocationManager lm; long lastFix=0; android.location.LocationListener listener=new android.location.LocationListener(){public void onLocationChanged(android.location.Location l){if(l.hasSpeed() && SystemClock.elapsedRealtimeNanos()-l.getElapsedRealtimeNanos()<5000000000L){lastFix=SystemClock.elapsedRealtime();speed.setText(String.format(Locale.US,"%.0f",Math.max(0,l.getSpeed()*3.6)));}else speed.setText("—");}public void onProviderEnabled(String p){} public void onProviderDisabled(String p){speed.setText("—");}public void onStatusChanged(String p,int st,Bundle b){}}; String lastMinute=""; Handler h=new Handler(); int blue=0xff152c43;
-public void onCreate(Bundle b){super.onCreate(b);getWindow().getDecorView().setSystemUiVisibility(5894);FrameLayout root=new FrameLayout(this);root.addView(new Earth(this));LinearLayout ui=new LinearLayout(this);ui.setOrientation(1);ui.setPadding(24,16,24,16);root.addView(ui);LinearLayout middle=new LinearLayout(this);ui.addView(middle,new LinearLayout.LayoutParams(-1,0,1));LinearLayout left=new LinearLayout(this);left.setOrientation(1);left.setPadding(8,18,8,6);middle.addView(left,new LinearLayout.LayoutParams(0,-1,2));clock=label("",36);date=label("",20);left.addView(clock);left.addView(date);left.addView(new View(this),new LinearLayout.LayoutParams(1,0,1));speed=label("—",88);left.addView(speed);left.addView(label("km/h • GPS",19));left.addView(new View(this),new LinearLayout.LayoutParams(1,0,1));middle.addView(new View(this),new LinearLayout.LayoutParams(0,1,4));setContentView(root);h.post(new Runnable(){public void run(){if(SystemClock.elapsedRealtime()-lastFix>5000)speed.setText("—");Date d=new Date();clock.setText(new SimpleDateFormat("HH:mm",Locale.US).format(d));String minute=new SimpleDateFormat("yyyyMMddHHmm",Locale.US).format(d);if(!minute.equals(lastMinute)){lastMinute=minute;date.setText(new SimpleDateFormat("EEEE dd MMMM yyyy",new Locale("ar")).format(d)+"\n"+hijri(d));}h.postDelayed(this,1000);}});}
-protected void onResume(){super.onResume();startGps();} protected void onPause(){super.onPause();if(lm!=null)lm.removeUpdates(listener);lastFix=0;if(speed!=null)speed.setText("—");} void startGps(){if(Build.VERSION.SDK_INT>=23&&checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION)!=android.content.pm.PackageManager.PERMISSION_GRANTED){requestPermissions(new String[]{android.Manifest.permission.ACCESS_FINE_LOCATION,android.Manifest.permission.ACCESS_COARSE_LOCATION},7);return;}try{lm=(android.location.LocationManager)getSystemService(LOCATION_SERVICE);lm.requestLocationUpdates(android.location.LocationManager.GPS_PROVIDER,500,0,listener);}catch(Exception e){speed.setText("—");}} public void onRequestPermissionsResult(int r,String[] p,int[] g){super.onRequestPermissionsResult(r,p,g);if(r==7&&g.length>0&&g[0]==0)startGps();} TextView label(String s,int z){TextView t=new TextView(this);t.setText(s);t.setTextSize(z);t.setTextColor(-1);t.setGravity(17);return t;}
-void button(LinearLayout l,String s,Runnable r){Button b=new Button(this);b.setText(s);b.setTextColor(-1);android.graphics.drawable.GradientDrawable bg=new android.graphics.drawable.GradientDrawable();bg.setColor(0xff141b24);bg.setCornerRadius(14);bg.setStroke(1,0xff34404d);b.setBackground(bg);b.setTextSize(15);LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,56,1);p.setMargins(4,4,4,4);l.addView(b,p);b.setOnClickListener(v->r.run());}
-void launch(String p){Intent i=getPackageManager().getLaunchIntentForPackage(p);if(i!=null)startActivity(i);else Toast.makeText(this,"التطبيق غير مثبت",0).show();}
-String hijri(Date d){if(Build.VERSION.SDK_INT>=24){android.icu.util.ULocale loc=new android.icu.util.ULocale("ar_SA@calendar=islamic-umalqura");return new android.icu.text.SimpleDateFormat("dd MMMM yyyy",loc).format(d);}return "التاريخ الهجري غير متاح"; }
-void music(){Intent i=new Intent(Intent.ACTION_MAIN);i.addCategory(Intent.CATEGORY_APP_MUSIC);try{startActivity(i);}catch(Exception e){launch("com.spotify.music");}}
-void allApps(){Intent i=new Intent(Intent.ACTION_MAIN);i.addCategory(Intent.CATEGORY_LAUNCHER);java.util.List<android.content.pm.ResolveInfo> list=getPackageManager().queryIntentActivities(i,0);Collections.sort(list,(a,b)->a.loadLabel(getPackageManager()).toString().compareToIgnoreCase(b.loadLabel(getPackageManager()).toString()));String[] names=new String[list.size()];for(int j=0;j<names.length;j++)names[j]=list.get(j).loadLabel(getPackageManager()).toString();new AlertDialog.Builder(this).setTitle("التطبيقات").setItems(names,(dialog,j)->{android.content.pm.ResolveInfo a=list.get(j);Intent launch=new Intent(Intent.ACTION_MAIN);launch.setClassName(a.activityInfo.packageName,a.activityInfo.name);try{startActivity(launch);}catch(Exception e){Toast.makeText(this,"تعذر فتح التطبيق",0).show();}}).setNegativeButton("إغلاق",null).show();}
-double rad(double x){return Math.toRadians(x);}
-double angle(double alt,double lat,double dec){double q=(Math.sin(rad(alt))-Math.sin(rad(lat))*Math.sin(dec))/(Math.cos(rad(lat))*Math.cos(dec));return Math.toDegrees(Math.acos(Math.max(-1,Math.min(1,q))))*4;}
-String prayerText(Date d){TimeZone tz=TimeZone.getTimeZone("Asia/Riyadh");Calendar cal=Calendar.getInstance(tz);cal.setTime(d);double g=2*Math.PI/365*(cal.get(Calendar.DAY_OF_YEAR)-1);double eq=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g));double dec=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g);double lat=24.7136,noon=720-4*46.6753-eq+180;double sunset=noon+angle(-.833,lat,dec);double asrAlt=Math.toDegrees(Math.atan(1/(1+Math.tan(Math.abs(rad(lat)-dec)))));boolean ramadan=false;if(Build.VERSION.SDK_INT>=24){android.icu.util.IslamicCalendar ic=new android.icu.util.IslamicCalendar();ic.setCalculationType(android.icu.util.IslamicCalendar.CalculationType.ISLAMIC_UMALQURA);ic.setTime(d);ramadan=ic.get(android.icu.util.Calendar.MONTH)==8;}double[] times={noon-angle(-18.5,lat,dec),noon,noon+angle(asrAlt,lat,dec),sunset,sunset+(ramadan?120:90)};String[] names={"الفجر","الظهر","العصر","المغرب","العشاء"};int now=cal.get(Calendar.HOUR_OF_DAY)*60+cal.get(Calendar.MINUTE),next=-1;StringBuilder out=new StringBuilder("الرياض • مواقيت تقديرية\n");for(int j=0;j<5;j++){int m=(int)Math.round(times[j]);if(next<0&&m>now)next=j;out.append(names[j]).append("  ").append(String.format(Locale.US,"%02d:%02d",m/60,m%60)).append("\n");}out.append("القادمة: ").append(next<0?"فجر الغد":names[next]);return out.toString();}
-void volume(int d){((AudioManager)getSystemService(AUDIO_SERVICE)).adjustStreamVolume(AudioManager.STREAM_MUSIC,d,AudioManager.FLAG_SHOW_UI);}
-class Earth extends View{
-Paint p=new Paint(3); Bitmap globe,lights,rendered; long start=SystemClock.uptimeMillis();
-double[][] land={
-{-168,66,-140,70,-125,58,-124,48,-117,32,-105,23,-97,19,-82,25,-80,32,-66,45,-60,55,-82,63,-100,72,-140,72},
-{-82,12,-70,12,-60,5,-35,-7,-40,-23,-55,-38,-68,-55,-75,-40,-72,-18,-81,0},
-{-73,60,-48,59,-20,76,-35,83,-60,81},
-{-10,36,-10,55,5,59,20,70,35,70,45,55,60,60,75,73,110,75,145,72,179,65,160,52,140,45,130,32,120,20,105,10,100,20,80,8,70,23,55,25,45,35,30,40,20,38,10,44,0,43},
-{-17,36,10,37,32,31,43,12,50,10,40,-12,32,-30,18,-35,10,-20,0,5,-15,12},
-{112,-11,130,-12,145,-18,153,-28,145,-39,125,-35,114,-25},
-{47,-13,50,-17,46,-26,43,-20},{130,31,142,45,145,43,136,34},{95,5,105,-6,120,-8,135,-5,140,-9,115,-10,100,-5}};
-Earth(Context c){super(c);Bitmap map=Bitmap.createBitmap(720,360,Bitmap.Config.ARGB_8888);Canvas m=new Canvas(map);m.drawColor(0xff16416b);p.setColor(0xff537b58);for(double[] poly:land){Path path=new Path();for(int i=0;i<poly.length;i+=2){float x=(float)((poly[i]+180)*2),y=(float)((90-poly[i+1])*2);if(i==0)path.moveTo(x,y);else path.lineTo(x,y);}path.close();m.drawPath(path,p);}p.setColor(0xffc7d6dc);m.drawRect(0,0,720,15,p);m.drawRect(0,338,720,360,p);globe=map;try(java.io.InputStream in=c.getAssets().open("earth.png")){Bitmap photo=BitmapFactory.decodeStream(in);if(photo!=null)globe=photo;}catch(java.io.IOException e){}try(java.io.InputStream in=c.getAssets().open("lights.png")){Bitmap photo=BitmapFactory.decodeStream(in);if(photo!=null)lights=Bitmap.createScaledBitmap(photo,globe.getWidth(),globe.getHeight(),true);}catch(java.io.IOException e){}}
-int sample(Bitmap b,double x,double y){int w=b.getWidth(),h=b.getHeight();y=Math.max(0,Math.min(h-1,y));int a=(int)x%w,d=(int)y;float f=(float)(x-Math.floor(x)),g=(float)(y-d);int c0=b.getPixel(a,d),c1=b.getPixel((a+1)%w,d),c2=b.getPixel(a,Math.min(d+1,h-1)),c3=b.getPixel((a+1)%w,Math.min(d+1,h-1));int out=0xff000000;for(int k=0;k<=16;k+=8){int v=Math.round(((c0>>k&255)*(1-f)+(c1>>k&255)*f)*(1-g)+((c2>>k&255)*(1-f)+(c3>>k&255)*f)*g);out|=v<<k;}return out;}
-protected void onDraw(Canvas c){float w=getWidth(),hh=getHeight(),x=w*.78f,y=hh*.79f,r=hh*.79f;c.drawColor(0xff000000);if(rendered==null){int n=2048;int[] pixels=new int[n*n];double spin=0.90;for(int j=0;j<n;j++)for(int i=0;i<n;i++){double u=2.0*i/(n-1)-1,v=1-2.0*j/(n-1),q=u*u+v*v;if(q>1)continue;double z=Math.sqrt(1-q),lat=Math.asin(v*Math.cos(.42)+z*Math.sin(.42)),lon=Math.atan2(u,z*Math.cos(.42)-v*Math.sin(.42))+spin;int tx=(int)(((lon/(2*Math.PI)+.5)%1+1)%1*globe.getWidth()),ty=Math.min(globe.getHeight()-1,Math.max(0,(int)((.5-lat/Math.PI)*globe.getHeight())));int col=sample(globe,((lon/(2*Math.PI)+.5)%1+1)%1*globe.getWidth(),(.5-lat/Math.PI)*globe.getHeight());double light=.025+.065*z;int glow=lights==null?0:Color.red(sample(lights,((lon/(2*Math.PI)+.5)%1+1)%1*lights.getWidth(),(.5-lat/Math.PI)*lights.getHeight()));int rr=Math.min(255,(int)(Color.red(col)*light+glow*1.15)),gg=Math.min(255,(int)(Color.green(col)*light+glow*.78)),bb=Math.min(255,(int)(Color.blue(col)*light+glow*.25));pixels[j*n+i]=Color.rgb(rr,gg,bb);}rendered=Bitmap.createBitmap(pixels,n,n,Bitmap.Config.ARGB_8888);}p.setFilterBitmap(true);c.drawBitmap(rendered,null,new RectF(x-r,y-r,x+r,y+r),p);}
-}
+
+import android.Manifest;
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
+import android.graphics.Color;
+import android.location.Location;
+import android.location.LocationListener;
+import android.location.LocationManager;
+import android.os.*;
+import android.view.*;
+import android.widget.*;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
+
+public class MainActivity extends Activity implements LocationListener {
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    private SharedPreferences prefs;
+    private LocationManager gps;
+    private EarthView earth;
+    private TextView clock, date, speed, unit;
+    private boolean english, full, active;
+    private long fixTime;
+    private float velocity = Float.NaN;
+    private long minute = -1;
+
+    @Override public void onCreate(Bundle state) {
+        super.onCreate(state);
+        prefs = getSharedPreferences("dashboard", MODE_PRIVATE);
+        english = prefs.getBoolean("english", false);
+        full = prefs.getBoolean("full", false);
+        gps = (LocationManager) getSystemService(LOCATION_SERVICE);
+        FrameLayout root = new FrameLayout(this);
+        root.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        earth = new EarthView(this);
+        root.addView(earth);
+        LinearLayout panel = new LinearLayout(this);
+        panel.setOrientation(LinearLayout.VERTICAL);
+        root.addView(panel);
+        clock = row(panel, 22);
+        date = row(panel, 25);
+        speed = row(panel, 36);
+        unit = row(panel, 17);
+        unit.setGravity(Gravity.CENTER_HORIZONTAL | Gravity.TOP);
+        unit.setTextColor(0xff92cdee);
+        clock.setOnClickListener(v -> settings());
+        root.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob) -> {
+            int width = (r-l)*36/100;
+            if (panel.getLayoutParams().width != width) {
+                panel.setLayoutParams(new FrameLayout.LayoutParams(width, -1));
+            }
+            float size = Math.min(width / 19f, (b-t) / 25f);
+            clock.setTextSize(0, size * 2.3f);
+            date.setTextSize(0, size);
+            speed.setTextSize(0, size * 5.5f);
+            unit.setTextSize(0, size);
+        });
+        setContentView(root);
+        refresh();
+        if (state == null && !permitted() && !prefs.getBoolean("asked", false)) {
+            requestGps();
+        }
+    }
+
+    private TextView row(LinearLayout panel, int weight) {
+        TextView v = new TextView(this);
+        v.setGravity(Gravity.CENTER);
+        v.setTextColor(Color.WHITE);
+        v.setIncludeFontPadding(false);
+        panel.addView(v, new LinearLayout.LayoutParams(-1, 0, weight));
+        return v;
+    }
+
+    private void settings() {
+        String[] items = {
+            english ? "العربية" : "English",
+            english ? (full ? "Zoom in" : "Show full Earth") : (full ? "تكبير الأرض" : "عرض الأرض كاملة"),
+            english ? "GPS settings" : "إعدادات الموقع"
+        };
+        new AlertDialog.Builder(this).setTitle(english ? "Display" : "العرض")
+            .setItems(items, (dialog, i) -> {
+                if (i == 0) english = !english;
+                if (i == 1) full = !full;
+                if (i == 2) {
+                    if (!permitted() && shouldShowRequestPermissionRationale(Manifest.permission.ACCESS_FINE_LOCATION)) {
+                        requestGps();
+                    } else {
+                        android.content.Intent intent = permitted()
+                            ? new android.content.Intent(android.provider.Settings.ACTION_LOCATION_SOURCE_SETTINGS)
+                            : new android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                android.net.Uri.parse("package:" + getPackageName()));
+                        try { startActivity(intent); }
+                        catch (android.content.ActivityNotFoundException e) {
+                            Toast.makeText(this, english ? "Settings unavailable" : "الإعدادات غير متاحة", Toast.LENGTH_SHORT).show();
+                        }
+                    }
+                    return;
+                }
+                prefs.edit().putBoolean("english", english).putBoolean("full", full).apply();
+                refresh();
+            }).setNegativeButton(english ? "Close" : "إغلاق", null).show();
+    }
+
+    private void refresh() {
+        earth.setFull(full);
+        unit.setText(english ? "km/h  •  GPS" : "كم/س  •  GPS");
+        minute = -1;
+        update();
+    }
+
+    private void update() {
+        speed.setText(Dashboard.speed(velocity, SystemClock.elapsedRealtimeNanos() - fixTime));
+        Date now = new Date();
+        if (minute == now.getTime() / 60000) return;
+        minute = now.getTime() / 60000;
+        Locale locale = english ? Locale.US : new Locale("ar");
+        String time = new SimpleDateFormat("HH:mm", Locale.US).format(now);
+        clock.setText(time);
+        clock.setContentDescription(time + (english ? ", display settings" : "، إعدادات العرض"));
+        String dates = new SimpleDateFormat("EEEE\ndd MMMM yyyy", locale).format(now);
+        if (Build.VERSION.SDK_INT >= 24) {
+            android.icu.util.ULocale lunar = new android.icu.util.ULocale(
+                (english ? "en_US" : "ar_SA") + "@calendar=islamic-umalqura");
+            dates += "\n" + new android.icu.text.SimpleDateFormat("dd MMMM yyyy G", lunar).format(now);
+        }
+        date.setText(dates);
+    }
+
+    private final Runnable tick = new Runnable() {
+        public void run() {
+            update();
+            handler.postDelayed(this, 1000);
+        }
+    };
+
+    private boolean permitted() {
+        return checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    private void requestGps() {
+        prefs.edit().putBoolean("asked", true).apply();
+        requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION,
+            Manifest.permission.ACCESS_COARSE_LOCATION}, 7);
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        active = true;
+        getWindow().getDecorView().setSystemUiVisibility(5894);
+        minute = -1;
+        tick.run();
+        if (gps != null && permitted()) {
+            try { gps.requestLocationUpdates(LocationManager.GPS_PROVIDER, 500, 0, this); }
+            catch (SecurityException | IllegalArgumentException ignored) { clearFix(); }
+        }
+    }
+
+    @Override protected void onPause() {
+        active = false;
+        handler.removeCallbacks(tick);
+        if (gps != null) gps.removeUpdates(this);
+        clearFix();
+        super.onPause();
+    }
+
+    private void clearFix() {
+        velocity = Float.NaN;
+        speed.setText("—");
+    }
+
+    @Override public void onLocationChanged(Location fix) {
+        if (!active) return;
+        fixTime = fix.getElapsedRealtimeNanos();
+        velocity = fix.hasSpeed() ? fix.getSpeed() : Float.NaN;
+        update();
+    }
+
+    @Override public void onProviderDisabled(String name) { clearFix(); }
+    @Override public void onProviderEnabled(String name) {}
+    @Override public void onStatusChanged(String name, int status, Bundle extras) {}
 }
