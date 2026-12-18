@@ -6,9 +6,9 @@
 
 [تحميل نسخة تجريبية](https://github.com/fahaad1/Accord-Earth-Launcher/actions/workflows/build.yml) · [الإبلاغ عن مشكلة](https://github.com/fahaad1/Accord-Earth-Launcher/issues/new?body=Head%20unit%20%2F%20%D8%A7%D9%84%D8%B4%D8%A7%D8%B4%D8%A9%3A%0AAndroid%20version%20%2F%20%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%D8%A3%D9%86%D8%AF%D8%B1%D9%88%D9%8A%D8%AF%3A%0AResolution%20%2F%20%D8%A7%D9%84%D8%AF%D9%82%D8%A9%3A%0ABuild%20%2F%20%D8%B1%D9%82%D9%85%20%D8%A7%D9%84%D8%A8%D9%86%D8%A7%D8%A1%3A%0ASteps%20%2F%20%D8%A7%D9%84%D8%AE%D8%B7%D9%88%D8%A7%D8%AA%3A%0AExpected%20%2F%20%D8%A7%D9%84%D9%85%D8%AA%D9%88%D9%82%D8%B9%3A%0AActual%20%2F%20%D8%A7%D9%84%D9%86%D8%AA%D9%8A%D8%AC%D8%A9%3A%0A) · [English](#english)
 
-## الجديد في 0.2
+## تجربة 0.3
 
-اضغط على الساعة والسيارة متوقفة لتغيير اللغة، أو التبديل بين الأرض المكبّرة والكاملة، أو فتح إعدادات الموقع. يحفظ التطبيق اللغة وحجم الأرض على الشاشة. يبدأ بالعربية والأرض المكبّرة.
+ثبّت **Accord Earth 0.3** بجانب الإصدار السابق. اضغط على الساعة والسيارة متوقفة لتغيير اللغة وحجم الساعة وحجم الأرض وإعدادات الموقع. لكل من الساعة والأرض ثلاثة أحجام. يخفت عرض التطبيق تلقائيًا من ٦ مساءً إلى ٦ صباحًا بتوقيت الشاشة. يمكنك اختيار التشغيل الدائم أو الإيقاف. تبقى اختياراتك محفوظة على الجهاز.
 
 ![رسم توضيحي لوضعي العرض • Dashboard layout illustration](docs/layouts.svg)
 
@@ -16,8 +16,8 @@
 
 ## تجربة التطبيق
 
-1. والسيارة متوقفة، افتح رابط التحميل وسجّل دخولك إلى GitHub. اختر أحدث عملية بناء ناجحة على فرع `main` بعلامة خضراء.
-2. من **Artifacts** نزّل **Accord-Earth** وفك ضغط الملف. انقل ملف APK إلى الشاشة وثبّته، ثم افتح **Accord Earth**.
+1. والسيارة متوقفة، افتح رابط التحميل وسجّل دخولك إلى GitHub. اختر أحدث عملية بناء ناجحة على فرع `feature/dashboard-0.3` بعلامة خضراء.
+2. من **Artifacts** نزّل **Accord-Earth** وفك ضغط الملف. انقل ملف APK إلى الشاشة وثبّته، ثم افتح **Accord Earth 0.3**.
 3. فعّل الموقع الدقيق لعرض السرعة. تقدر تستخدم الساعة والتاريخ بدون الموقع.
 
 يحتاج التطبيق أندرويد 6 أو أحدث. يظهر تاريخ أم القرى من أندرويد 7. التوافق مع الشاشات الأخرى يحتاج تجربة.
@@ -25,7 +25,7 @@
 | ما يظهر على الشاشة | معناه |
 | --- | --- |
 | — | لا توجد قراءة سرعة حديثة. تحقق من إذن الموقع وإشارة GPS. |
-| 0 | وصلت قراءة تقرّب إلى صفر كم/س. |
+| 0 | بعد التقريب، تُعرض السرعات من صفر إلى ٢ كم/س كصفر لتقليل الاهتزاز أثناء الوقوف. يشمل ذلك الحركة البطيئة جدًا. |
 | سرعة بسيطة أثناء الوقوف | قد تتذبذب قراءة GPS، خصوصًا داخل المواقف. |
 
 مصدر السرعة هو GPS في الشاشة. التطبيق لا يقرأ عداد السيارة. اعتمد على عداد السيارة أثناء القيادة.
@@ -34,15 +34,15 @@
 
 A landscape Android dashboard designed for the Honda Accord TS18 head unit. It displays a night Earth view, a 24-hour clock, Arabic or English Gregorian and Umm al-Qura dates, and estimated GPS speed in km/h. It opens as a standalone app. It does not register as a default Android Home app.
 
-**0.2 controls.** Tap the clock while parked to switch languages, change the globe framing or access GPS settings. Both display choices persist locally. The globe is static and renders on a background thread. The diagram above illustrates the layouts.
+**0.3 preview.** Install alongside 0.2. Tap the clock while parked to switch language, choose from three clock sizes and three Earth sizes, set night dimming or access GPS settings. Auto dims only this dashboard from 18:00 until 06:00 local device time. Choose On or Off to override it. Settings persist locally. The static globe uses brighter terrain, a soft blue rim and mipmaps.
 
-**Try a debug build.** Sign in to GitHub, open [Build APK](https://github.com/fahaad1/Accord-Earth-Launcher/actions/workflows/build.yml), choose a successful main run and download **Accord-Earth** under **Artifacts**. Extract the ZIP and install the APK while parked. Android 6+ is required. The Hijri date requires Android 7+.
+**Try a debug build.** Sign in to GitHub, open [Build APK](https://github.com/fahaad1/Accord-Earth-Launcher/actions/workflows/build.yml), choose a successful run on `feature/dashboard-0.3` and download **Accord-Earth** under **Artifacts**. Extract the ZIP and install the APK while parked. Android 6+ is required. The Hijri date requires Android 7+.
 
-**Location and privacy.** Precise location enables speed readings. The app requests GPS updates while active and removes the listener on pause. It declares no internet permission. A dash means no current speed reading. A zero means a reading rounded to zero. GPS may drift at rest. Use the vehicle speedometer for driving.
+**Location and privacy.** Precise location enables speed readings. The app requests GPS updates while active and removes the listener on pause. It declares no internet permission. A dash means no current speed reading. Rounded readings of 0–2 km/h display as zero, including very slow movement. GPS may drift at rest. Use the vehicle speedometer for driving.
 
 ## Build from source
 
-Use JDK 17, Gradle 8.9 and Android SDK Platform 35. From the repository root, run the commands in the [Bundle Earth texture step](https://github.com/fahaad1/Accord-Earth-Launcher/blob/main/.github/workflows/build.yml) to populate `app/src/main/assets` with the two textures from the three.js examples. Then run:
+Use JDK 17, Gradle 8.9 and Android SDK Platform 35. From the repository root, run the commands in the [Bundle Earth texture step](https://github.com/fahaad1/Accord-Earth-Launcher/blob/main/.github/workflows/build.yml) to populate `app/src/main/assets` with the two textures from the three.js examples. Then run the following command.
 
 ```sh
 gradle assembleDebug
@@ -52,12 +52,10 @@ Output: `app/build/outputs/apk/debug/app-debug.apk`. The workflow downloads the 
 
 ## Test and contribute
 
-Run the speed and layout checks on a JDK without an Android device.
+The Android preBuild task runs the speed, night schedule and layout checks automatically. To run the same checks separately with JDK 17 on a POSIX shell, use the following command.
 
 ```sh
-out=$(mktemp -d)
-javac -d "$out" app/src/main/java/com/accord/earth/Dashboard.java checks/DashboardTest.java
-java -cp "$out" com.accord.earth.DashboardTest
+sh test.sh
 ```
 
 For other head units, please [share a compatibility report](../../issues/new?template=compatibility.md) after testing.

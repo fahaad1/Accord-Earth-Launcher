@@ -13,7 +13,7 @@ final class EarthView extends View {
     private final RectF bounds = new RectF();
     private Future<?> job;
     private Bitmap image;
-    private boolean full;
+    private int level;
     private int generation;
 
     EarthView(Context context) {
@@ -21,8 +21,8 @@ final class EarthView extends View {
         setBackgroundColor(Color.BLACK);
     }
 
-    void setFull(boolean value) {
-        full = value;
+    void setLevel(int value) {
+        level = value;
         invalidate();
     }
 
@@ -31,11 +31,12 @@ final class EarthView extends View {
         if (image != null) return;
         int token = ++generation;
         AssetManager assets = getResources().getAssets();
-        int n = Math.min(2048, Math.max(720, getResources().getDisplayMetrics().heightPixels * 2));
+        int n = Math.min(2048, Math.max(960, getResources().getDisplayMetrics().heightPixels * 2));
         job = WORKER.submit(() -> {
             Bitmap result = render(assets, n);
             if (result != null) post(() -> {
                 if (token == generation) {
+                    result.setHasMipMap(true);
                     image = result;
                     invalidate();
                 }
@@ -51,9 +52,9 @@ final class EarthView extends View {
 
     @Override protected void onDraw(Canvas canvas) {
         if (image == null) return;
-        float r = Dashboard.radius(getWidth(), getHeight(), full);
-        float x = getWidth() * (full ? .68f : .78f);
-        float y = full ? getHeight() * .5f : r;
+        float r = Dashboard.radius(getWidth(), getHeight(), level);
+        float x = getWidth() * (level < 2 ? .68f : .78f);
+        float y = level < 2 ? getHeight() * .5f : r;
         bounds.set(x-r, y-r, x+r, y+r);
         canvas.drawBitmap(image, null, bounds, paint);
     }
@@ -91,10 +92,12 @@ final class EarthView extends View {
                 double y = .5 - lat / Math.PI;
                 int color = sample(map, x, y);
                 int glow = lights == null ? 0 : Color.red(sample(lights, x, y));
-                double light = lights == null ? .22 + .35*z : .025 + .065*z;
-                row[i] = Color.rgb(channel(Color.red(color)*light + glow*1.15),
-                    channel(Color.green(color)*light + glow*.78),
-                    channel(Color.blue(color)*light + glow*.25));
+                double light = lights == null ? .22 + .35*z : .065 + .15*z;
+                double rim = 1 - z;
+                rim = rim * rim * rim * 90;
+                row[i] = Color.rgb(channel(Color.red(color)*light + glow*1.08 + rim*.18),
+                    channel(Color.green(color)*light + glow*.83 + rim*.58),
+                    channel(Color.blue(color)*light + glow*.39 + rim + 9*z));
             }
             result.setPixels(row, 0, n, 0, j, n, 1);
         }

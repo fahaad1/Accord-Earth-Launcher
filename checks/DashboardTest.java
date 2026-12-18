@@ -9,18 +9,36 @@ public class DashboardTest {
     public static void main(String[] args) {
         expect("36", 10, 0);
         expect("0", 0, 1);
-        expect("1", .2f, 4_999_999_999L);
+        expect("0", .2f, 4_999_999_999L);
+        expect("0", .69f, 0);
+        expect("3", .70f, 0);
         expect("—", 10, 5_000_000_000L);
         expect("—", 10, -1);
         expect("—", -1, 0);
         expect("—", Float.NaN, 0);
         expect("—", Float.POSITIVE_INFINITY, 0);
-        for (int[] size : new int[][]{{800,480},{1024,600},{1280,720},{1920,720},{1024,768}}) {
-            int w = size[0], h = size[1];
-            float r = Dashboard.radius(w, h, true);
-            if (.68*w-r < .36*w || .68*w+r > w || r*2 > h || r <= 0 ||
-                    r >= Dashboard.radius(w, h, false)) throw new AssertionError(w + "x" + h);
+        for (int hour = 0; hour < 24; hour++) {
+            if (Dashboard.dim(0, hour) == (hour >= 6 && hour <= 17)
+                    || Dashboard.dim(1, hour) || !Dashboard.dim(2, hour))
+                throw new AssertionError("hour " + hour);
         }
-        System.out.println("Passed 8 speed cases and 5 landscape sizes");
+        int[][] sizes = {{800,480},{1024,600},{1280,720},{1920,720},{1024,768},
+            {1920,1080},{1280,480},{2560,720},{1600,900},{1280,800}};
+        for (int[] size : sizes) {
+            int w = size[0], h = size[1];
+            float prev = 0, prevClock = 0;
+            for (int level = 0; level < 3; level++) {
+                float r = Dashboard.radius(w,h,level);
+                float c = Dashboard.clockSize(w,h,level);
+                float center = (level < 2 ? .68f : .78f)*w;
+                if (r <= prev || center-r < .36f*w-.01f ||
+                        (level < 2 && (center+r > w || 2*r > h)) ||
+                        c <= prevClock || c*3.5 > .36*w || c*1.4 > .22*h)
+                    throw new AssertionError(w + "x" + h + " level " + level);
+                prev = r;
+                prevClock = c;
+            }
+        }
+        System.out.println("Passed 10 speed cases, 72 night checks and 10 sizes at 3 levels");
     }
 }

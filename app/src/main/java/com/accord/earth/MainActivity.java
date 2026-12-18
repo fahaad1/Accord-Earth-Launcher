@@ -22,7 +22,9 @@ public class MainActivity extends Activity implements LocationListener {
     private LocationManager gps;
     private EarthView earth;
     private TextView clock, date, speed, unit;
-    private boolean english, full, active;
+    private boolean english, active;
+    private int globe, clockLevel, night;
+    private View shade;
     private long fixTime;
     private float velocity = Float.NaN;
     private long minute = -1;
@@ -31,7 +33,9 @@ public class MainActivity extends Activity implements LocationListener {
         super.onCreate(state);
         prefs = getSharedPreferences("dashboard", MODE_PRIVATE);
         english = prefs.getBoolean("english", false);
-        full = prefs.getBoolean("full", false);
+        globe = prefs.getInt("globe", 2);
+        clockLevel = prefs.getInt("clock", 1);
+        night = prefs.getInt("night", 0);
         gps = (LocationManager) getSystemService(LOCATION_SERVICE);
         FrameLayout root = new FrameLayout(this);
         root.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
@@ -46,14 +50,18 @@ public class MainActivity extends Activity implements LocationListener {
         unit = row(panel, 17);
         unit.setGravity(Gravity.CENTER_HORIZONTAL | Gravity.TOP);
         unit.setTextColor(0xff92cdee);
+        shade = new View(this);
+        shade.setBackgroundColor(0x63000000);
+        shade.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        root.addView(shade);
         clock.setOnClickListener(v -> settings());
         root.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob) -> {
             int width = (r-l)*36/100;
             if (panel.getLayoutParams().width != width) {
                 panel.setLayoutParams(new FrameLayout.LayoutParams(width, -1));
             }
-            float size = Math.min(width / 19f, (b-t) / 25f);
-            clock.setTextSize(0, size * 2.3f);
+            float size = Dashboard.baseSize(r-l, b-t);
+            clock.setTextSize(0, Dashboard.clockSize(r-l, b-t, clockLevel));
             date.setTextSize(0, size);
             speed.setTextSize(0, size * 5.5f);
             unit.setTextSize(0, size);
@@ -74,17 +82,45 @@ public class MainActivity extends Activity implements LocationListener {
         return v;
     }
 
+    private void choose(String title, String[] choices, int current, String key) {
+        new AlertDialog.Builder(this).setTitle(title)
+            .setSingleChoiceItems(choices, current, (dialog, selected) -> {
+                prefs.edit().putInt(key, selected).apply();
+                if ("clock".equals(key)) clockLevel = selected;
+                if ("globe".equals(key)) globe = selected;
+                if ("night".equals(key)) night = selected;
+                dialog.dismiss();
+                refresh();
+            }).setNegativeButton(english ? "Cancel" : "إلغاء", null).show();
+    }
+
     private void settings() {
         String[] items = {
             english ? "العربية" : "English",
-            english ? (full ? "Zoom in" : "Show full Earth") : (full ? "تكبير الأرض" : "عرض الأرض كاملة"),
+            english ? "Earth size" : "حجم الأرض",
+            english ? "Clock size" : "حجم الساعة",
+            english ? "Night mode" : "الوضع الليلي",
             english ? "GPS settings" : "إعدادات الموقع"
         };
         new AlertDialog.Builder(this).setTitle(english ? "Display" : "العرض")
             .setItems(items, (dialog, i) -> {
                 if (i == 0) english = !english;
-                if (i == 1) full = !full;
+                if (i == 1) {
+                    choose(items[i], english ? new String[]{"Full", "Large", "Zoomed"}
+                        : new String[]{"كاملة", "كبيرة", "مكبّرة"}, globe, "globe");
+                    return;
+                }
                 if (i == 2) {
+                    choose(items[i], english ? new String[]{"Small", "Medium", "Large"}
+                        : new String[]{"صغيرة", "متوسطة", "كبيرة"}, clockLevel, "clock");
+                    return;
+                }
+                if (i == 3) {
+                    choose(items[i], english ? new String[]{"Auto (18:00 – 06:00)", "Off", "On"}
+                        : new String[]{"تلقائي من ٦ مساءً إلى ٦ صباحًا", "إيقاف", "تشغيل"}, night, "night");
+                    return;
+                }
+                if (i == 4) {
                     if (!permitted() && shouldShowRequestPermissionRationale(Manifest.permission.ACCESS_FINE_LOCATION)) {
                         requestGps();
                     } else {
@@ -99,13 +135,16 @@ public class MainActivity extends Activity implements LocationListener {
                     }
                     return;
                 }
-                prefs.edit().putBoolean("english", english).putBoolean("full", full).apply();
+                prefs.edit().putBoolean("english", english).apply();
                 refresh();
             }).setNegativeButton(english ? "Close" : "إغلاق", null).show();
     }
 
     private void refresh() {
-        earth.setFull(full);
+        earth.setLevel(globe);
+        if (earth.getWidth() > 0) {
+            clock.setTextSize(0, Dashboard.clockSize(earth.getWidth(), earth.getHeight(), clockLevel));
+        }
         unit.setText(english ? "km/h  •  GPS" : "كم/س  •  GPS");
         minute = -1;
         update();
@@ -118,6 +157,8 @@ public class MainActivity extends Activity implements LocationListener {
         minute = now.getTime() / 60000;
         Locale locale = english ? Locale.US : new Locale("ar");
         String time = new SimpleDateFormat("HH:mm", Locale.US).format(now);
+        shade.setVisibility(Dashboard.dim(night, Integer.parseInt(time.substring(0, 2)))
+            ? View.VISIBLE : View.GONE);
         clock.setText(time);
         clock.setContentDescription(time + (english ? ", display settings" : "، إعدادات العرض"));
         String dates = new SimpleDateFormat("EEEE\ndd MMMM yyyy", locale).format(now);

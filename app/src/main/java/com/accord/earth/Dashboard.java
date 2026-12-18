@@ -6,11 +6,25 @@ final class Dashboard {
                 metersPerSecond < 0 || Float.isNaN(metersPerSecond) || Float.isInfinite(metersPerSecond)) {
             return "—";
         }
-        return Long.toString(Math.round(metersPerSecond * 3.6));
+        long kmh = Math.round(metersPerSecond * 3.6);
+        return kmh < 3 ? "0" : Long.toString(kmh);
     }
 
-    static float radius(int width, int height, boolean full) {
-        return full ? Math.min(width * .29f, height * .46f)
-                    : Math.min(width * .48f, height * .79f);
+    static boolean dim(int mode, int hour) {
+        return mode == 2 || (mode == 0 && (hour >= 18 || hour < 6));
+    }
+
+    static float baseSize(int width, int height) {
+        return Math.min((width * .36f) / 19f, height / 25f);
+    }
+
+    static float clockSize(int width, int height, int level) {
+        return baseSize(width, height) * (1.9f + level * .5f);
+    }
+
+    static float radius(int width, int height, int level) {
+        if (level == 0) return Math.min(width * .29f, height * .46f);
+        if (level == 1) return Math.min(width * .31f, height * .485f);
+        return Math.min(width * .42f, height * .79f);
     }
 }
