@@ -1,0 +1,7 @@
+{
+  "code": 8,
+  "version": "0.8",
+  "sha256": "ec8a4a119674be4d6501fff6b1daac48e1462bfac1d24a27187654d35e7f8863",
+  "ar": "فحص تلقائي عند الاتصال وفحص يدوي من الساعة، مع التحقق من توقيع التحديث.",
+  "en": "Automatic and manual update checks with package and signature verification."
+}

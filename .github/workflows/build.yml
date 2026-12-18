@@ -2,6 +2,7 @@ name: Build APK
 on: [push, workflow_dispatch]
 jobs:
   build:
+    if: github.event.head_commit.message != 'Publish signed Orbit Dash 0.8'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -30,3 +31,37 @@ jobs:
         with:
           name: Orbit-unsigned
           path: output/
+  publish:
+    if: github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Publish signed Orbit Dash 0.8'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify signed APK and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          apk=Orbit-Dash-0.8.apk
+          cp releases/$apk .
+          unzip -tq "$apk"
+          echo "ec8a4a119674be4d6501fff6b1daac48e1462bfac1d24a27187654d35e7f8863  $apk" > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          bt="$(dirname "$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)")"
+          "$bt/apksigner" verify --verbose --print-certs "$apk" > verify.txt
+          cat verify.txt
+          grep -Fi 'certificate SHA-256 digest: 8ed12827a9573ef30fb2f348c5a06735e7c67dfa7a52e72ae03e4b6c4dd9c2a9' verify.txt
+          "$bt/aapt" dump badging "$apk" > app.txt
+          grep -F "package: name='com.fahaad1.orbitdash' versionCode='8' versionName='0.8'" app.txt
+          "$bt/aapt" dump xmltree "$apk" AndroidManifest.xml > manifest.txt
+          for key in INTERNET ACCESS_NETWORK_STATE REQUEST_INSTALL_PACKAGES category.HOME com.fahaad1.orbitdash.updates; do grep -F "$key" manifest.txt; done
+          gh release create v0.8 "$apk" SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Orbit Dash 0.8" --notes "صاحب المشروع • فهاد القحطاني
+
+          تتثبت هذه النسخة بشكل مستقل عن 0.7. اخترها كواجهة رئيسية من إعدادات الساعة إن رغبت. تفحص التحديثات عند الاتصال أثناء عرض التطبيق. اضغط الساعة ثم فحص التحديثات للفحص اليدوي. لا يبدأ التنزيل إلا بطلبك. وافق على التثبيت والسيارة متوقفة."
+          curl --fail --location --retry 3 --retry-all-errors --max-time 90 "https://github.com/fahaad1/Accord-Earth-Launcher/releases/download/v0.8/$apk" -o published.apk
+          cmp "$apk" published.apk
+          curl --fail --location --retry 3 --retry-all-errors --max-time 30 "https://raw.githubusercontent.com/fahaad1/Accord-Earth-Launcher/main/update.json" -o published.json
+          cmp update.json published.json
