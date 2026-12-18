@@ -19,32 +19,14 @@ jobs:
           file app/src/main/assets/earth.png | grep 'JPEG image'
           curl --fail --location --connect-timeout 10 --max-time 40 'https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/earth_lights_2048.png' -o app/src/main/assets/lights.png
           file app/src/main/assets/lights.png | grep 'PNG image'
-      - run: gradle assembleDebug
+      - run: gradle assembleRelease
+      - name: Prepare offline signing
+        run: |
+          mkdir output
+          cp app/build/outputs/apk/release/app-release-unsigned.apk output/
+          cp "$(find "$ANDROID_HOME/build-tools" -name apksigner.jar | sort -V | tail -1)" output/
+          sha256sum output/*
       - uses: actions/upload-artifact@v4
         with:
-          name: Accord-Earth
-          path: app/build/outputs/apk/debug/*.apk
-  publish-preview:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Publish Orbit Dash 0.7 preview with optional Home launcher'
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: Accord-Earth
-      - name: Verify APK and publish preview
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          mv app-debug.apk Orbit-Dash-0.7.apk
-          unzip -tq Orbit-Dash-0.7.apk
-          "$(find "$ANDROID_HOME/build-tools" -name aapt | sort -V | tail -1)" dump xmltree Orbit-Dash-0.7.apk AndroidManifest.xml > manifest.txt
-          for category in HOME DEFAULT LAUNCHER; do grep -F "android.intent.category.$category" manifest.txt; done
-          "$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)" verify Orbit-Dash-0.7.apk
-          sha256sum Orbit-Dash-0.7.apk > SHA256SUMS.txt
-          gh release create v0.7 Orbit-Dash-0.7.apk SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Orbit Dash 0.7" --notes "صاحب المشروع • فهاد القحطاني
-
-          نسخة تجريبية لشاشات أندرويد 6 وأحدث. اضغط على الساعة ثم الواجهة الرئيسية لاختيار التطبيق أو الرجوع للواجهة السابقة. اضغط على الأرض لفتح التطبيقات. يعتمد التشغيل التلقائي على دعم الشاشة. ثبّت التطبيق والسيارة متوقفة. يمكن الاحتفاظ بالنسخة السابقة."
+          name: Orbit-unsigned
+          path: output/

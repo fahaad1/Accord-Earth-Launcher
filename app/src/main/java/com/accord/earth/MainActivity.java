@@ -20,6 +20,7 @@ public class MainActivity extends Activity implements LocationListener {
     private final Handler handler = new Handler(Looper.getMainLooper());
     private SharedPreferences prefs;
     private Panels panels;
+    private Updates updates;
     private LocationManager gps;
     private EarthView earth;
     private TextView badge, clock, date, speed, unit;
@@ -104,6 +105,7 @@ public class MainActivity extends Activity implements LocationListener {
             speed.setTextSize(0, size * 5.0f);
             unit.setTextSize(0, size);
         });
+        updates=new Updates(this,root,prefs);
         setContentView(root);
         refresh();
         if (!prefs.contains("make")) selectVehicle(true);
@@ -146,7 +148,7 @@ public class MainActivity extends Activity implements LocationListener {
                 if (key.equals("night")) night=level;
                 refresh();
             }, () -> selectVehicle(false), () -> {toggleLanguage(); settings();}, this::gpsSettings,
-            this::homeSettings, () -> panels.apps(english));
+            this::homeSettings, () -> panels.apps(english), () -> updates.check(true));
     }
 
     @Override protected void onNewIntent(android.content.Intent intent) {
@@ -185,6 +187,7 @@ public class MainActivity extends Activity implements LocationListener {
 
     @Override protected void onDestroy() {
         panels.close();
+        updates.destroy();
         super.onDestroy();
     }
 
@@ -241,6 +244,7 @@ public class MainActivity extends Activity implements LocationListener {
 
     @Override protected void onResume() {
         super.onResume();
+        updates.resume();
         active = true;
         getWindow().getDecorView().setSystemUiVisibility(5894);
         minute = -1;
@@ -252,6 +256,7 @@ public class MainActivity extends Activity implements LocationListener {
     }
 
     @Override protected void onPause() {
+        updates.pause();
         active = false;
         handler.removeCallbacks(tick);
         if (gps != null) gps.removeUpdates(this);
