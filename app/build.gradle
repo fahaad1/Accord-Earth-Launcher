@@ -5,11 +5,11 @@ android {
     compileSdk 35
 
     defaultConfig {
-        applicationId 'com.fahaad1.orbitdash'
+        applicationId 'com.fahaad1.orbitdash.preview05'
         minSdk 23
         targetSdk 28
-        versionCode 4
-        versionName '0.4'
+        versionCode 5
+        versionName '0.5'
     }
 }
 

@@ -2,7 +2,7 @@ package com.accord.earth;
 
 import android.Manifest;
 import android.app.Activity;
-import android.app.AlertDialog;
+
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
@@ -19,6 +19,7 @@ import java.util.Locale;
 public class MainActivity extends Activity implements LocationListener {
     private final Handler handler = new Handler(Looper.getMainLooper());
     private SharedPreferences prefs;
+    private Panels panels;
     private LocationManager gps;
     private EarthView earth;
     private TextView badge, clock, date, speed, unit;
@@ -31,6 +32,7 @@ public class MainActivity extends Activity implements LocationListener {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
+        panels = new Panels(this);
         prefs = getSharedPreferences("dashboard", MODE_PRIVATE);
         english = prefs.getBoolean("english", false);
         globe = prefs.getInt("globe", 2);
@@ -44,7 +46,12 @@ public class MainActivity extends Activity implements LocationListener {
         LinearLayout panel = new LinearLayout(this);
         panel.setOrientation(LinearLayout.VERTICAL);
         root.addView(panel);
-        badge = row(panel, 11);
+        FrameLayout brandRow = new FrameLayout(this);
+        panel.addView(brandRow,new LinearLayout.LayoutParams(-1,0,11));
+        badge = new TextView(this);
+        badge.setGravity(Gravity.CENTER);
+        brandRow.addView(badge,new FrameLayout.LayoutParams(-2,-1,Gravity.CENTER));
+        brandRow.setOnClickListener(v -> selectVehicle(false));
         badge.setTextColor(0xff92cdee);
         badge.setSingleLine(true);
         badge.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -67,6 +74,7 @@ public class MainActivity extends Activity implements LocationListener {
             }
             float size = Dashboard.baseSize(r-l, b-t);
             badge.setTextSize(0, size * 1.18f);
+            panels.decorate(badge, prefs.getString("make", ""), Math.round(size*1.5f));
             clock.setTextSize(0, Dashboard.clockSize(r-l, b-t, clockLevel));
             date.setTextSize(0, size);
             speed.setTextSize(0, size * 5.0f);
@@ -86,75 +94,17 @@ public class MainActivity extends Activity implements LocationListener {
         return v;
     }
 
-    private void choose(String title, String[] choices, int current, String key) {
-        new AlertDialog.Builder(this).setTitle(title)
-            .setSingleChoiceItems(choices, current, (dialog, selected) -> {
-                prefs.edit().putInt(key, selected).apply();
-                if ("clock".equals(key)) clockLevel = selected;
-                if ("globe".equals(key)) globe = selected;
-                if ("night".equals(key)) night = selected;
-                dialog.dismiss();
-                refresh();
-            }).setNegativeButton(english ? "Cancel" : "إلغاء", null).show();
-    }
-
     private void selectVehicle(boolean first) {
-        Vehicle.Make[] makes = Vehicle.Make.values();
-        String[] names = new String[makes.length + 1];
-        String key = prefs.getString("make", "");
-        int selected = -1;
-        for (int i = 0; i < makes.length; i++) {
-            names[i] = makes[i].title(english);
-            if (makes[i].name().equals(key)) selected = i;
-        }
-        names[makes.length] = english ? "Other…" : "ماركة أخرى…";
-        if ("custom".equals(key)) selected = makes.length;
-        AlertDialog.Builder builder = new AlertDialog.Builder(this)
-            .setTitle(english ? "Choose your car make" : "وش ماركة سيارتك؟")
-            .setSingleChoiceItems(names, selected, (dialog, index) -> {
-                dialog.dismiss();
-                if (index == makes.length) customVehicle(first);
-                else saveVehicle(makes[index].name(), "", first);
-            })
-            .setNegativeButton(first ? (english ? "Skip" : "تخطّي") : (english ? "Cancel" : "إلغاء"),
-                (dialog, which) -> { if (first) saveVehicle("", "", true); })
-            .setOnCancelListener(dialog -> { if (first) saveVehicle("", "", true); });
-        if (first) {
-            builder.setNeutralButton(english ? "العربية" : "English", (dialog, which) -> {
-                english = !english;
-                prefs.edit().putBoolean("english", english).apply();
-                refresh();
-                selectVehicle(true);
-            });
-        } else {
-            builder.setNeutralButton(english ? "Hide make" : "إخفاء الماركة",
-                (dialog, which) -> saveVehicle("", "", false));
-        }
-        builder.show();
+        panels.cars(english,first,prefs.getString("make",""),key -> saveVehicle(key,"",first),
+            () -> { toggleLanguage(); selectVehicle(first); },
+            () -> panels.custom(english,prefs.getString("custom",""),
+                name -> saveVehicle("custom",name,first), () -> selectVehicle(first)));
     }
 
-    private void customVehicle(boolean first) {
-        EditText field = new EditText(this);
-        field.setSingleLine(true);
-        field.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(24)});
-        field.setHint(english ? "e.g. Toyota Camry" : "مثلاً تويوتا كامري");
-        field.setText(prefs.getString("custom", ""));
-        field.setSelection(field.length());
-        AlertDialog dialog = new AlertDialog.Builder(this)
-            .setTitle(english ? "Car name" : "اسم السيارة")
-            .setView(field)
-            .setPositiveButton(english ? "Save" : "حفظ", null)
-            .setNegativeButton(english ? "Back" : "رجوع", (d, i) -> selectVehicle(first))
-            .setOnCancelListener(d -> selectVehicle(first)).show();
-        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
-            String name = field.getText().toString().trim();
-            if (name.isEmpty()) {
-                field.setError(english ? "Enter a name" : "اكتب اسم السيارة");
-                return;
-            }
-            dialog.dismiss();
-            saveVehicle("custom", name, first);
-        });
+    private void toggleLanguage() {
+        english = !english;
+        prefs.edit().putBoolean("english",english).apply();
+        refresh();
     }
 
     private void saveVehicle(String key, String custom, boolean first) {
@@ -164,55 +114,39 @@ public class MainActivity extends Activity implements LocationListener {
     }
 
     private void settings() {
-        String[] items = {
-            english ? "العربية" : "English",
-            english ? "Earth size" : "حجم الأرض",
-            english ? "Clock size" : "حجم الساعة",
-            english ? "Night mode" : "الوضع الليلي",
-            english ? "GPS settings" : "إعدادات الموقع",
-            english ? "Car make" : "ماركة السيارة"
-        };
-        new AlertDialog.Builder(this).setTitle(english ? "Display" : "العرض")
-            .setItems(items, (dialog, i) -> {
-                if (i == 5) { selectVehicle(false); return; }
-                if (i == 0) english = !english;
-                if (i == 1) {
-                    choose(items[i], english ? new String[]{"Full", "Large", "Zoomed"}
-                        : new String[]{"كاملة", "كبيرة", "مكبّرة"}, globe, "globe");
-                    return;
-                }
-                if (i == 2) {
-                    choose(items[i], english ? new String[]{"Small", "Medium", "Large"}
-                        : new String[]{"صغيرة", "متوسطة", "كبيرة"}, clockLevel, "clock");
-                    return;
-                }
-                if (i == 3) {
-                    choose(items[i], english ? new String[]{"Auto (18:00 – 06:00)", "Off", "On"}
-                        : new String[]{"تلقائي من ٦ مساءً إلى ٦ صباحًا", "إيقاف", "تشغيل"}, night, "night");
-                    return;
-                }
-                if (i == 4) {
-                    if (!permitted() && shouldShowRequestPermissionRationale(Manifest.permission.ACCESS_FINE_LOCATION)) {
-                        requestGps();
-                    } else {
-                        android.content.Intent intent = permitted()
-                            ? new android.content.Intent(android.provider.Settings.ACTION_LOCATION_SOURCE_SETTINGS)
-                            : new android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                                android.net.Uri.parse("package:" + getPackageName()));
-                        try { startActivity(intent); }
-                        catch (android.content.ActivityNotFoundException e) {
-                            Toast.makeText(this, english ? "Settings unavailable" : "الإعدادات غير متاحة", Toast.LENGTH_SHORT).show();
-                        }
-                    }
-                    return;
-                }
-                prefs.edit().putBoolean("english", english).apply();
+        panels.settings(english, (english?"Car · ":"السيارة · ")+badge.getText(), globe,clockLevel,night,
+            (key,level) -> {
+                prefs.edit().putInt(key,level).apply();
+                if (key.equals("globe")) globe=level;
+                if (key.equals("clock")) clockLevel=level;
+                if (key.equals("night")) night=level;
                 refresh();
-            }).setNegativeButton(english ? "Close" : "إغلاق", null).show();
+            }, () -> selectVehicle(false), () -> {toggleLanguage(); settings();}, this::gpsSettings);
+    }
+
+    private void gpsSettings() {
+        if (!permitted() && shouldShowRequestPermissionRationale(Manifest.permission.ACCESS_FINE_LOCATION)) {
+            requestGps();
+        } else {
+            android.content.Intent intent = permitted()
+                ? new android.content.Intent(android.provider.Settings.ACTION_LOCATION_SOURCE_SETTINGS)
+                : new android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                    android.net.Uri.parse("package:" + getPackageName()));
+            try { startActivity(intent); }
+            catch (android.content.ActivityNotFoundException e) {
+                Toast.makeText(this, english ? "Settings unavailable" : "الإعدادات غير متاحة", Toast.LENGTH_SHORT).show();
+            }
+        }
+    }
+
+    @Override protected void onDestroy() {
+        panels.close();
+        super.onDestroy();
     }
 
     private void refresh() {
         badge.setText(Vehicle.label(prefs.getString("make", ""), prefs.getString("custom", ""), english));
+        panels.decorate(badge,prefs.getString("make",""),Math.round(badge.getTextSize()*1.27f));
         badge.setContentDescription(badge.getText() + (english ? ", change car make" : "، تغيير ماركة السيارة"));
         earth.setLevel(globe);
         if (earth.getWidth() > 0) {

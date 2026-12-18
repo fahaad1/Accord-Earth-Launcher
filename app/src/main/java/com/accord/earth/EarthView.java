@@ -70,7 +70,9 @@ final class EarthView extends View {
     private static Bitmap render(AssetManager assets, int n) {
         Bitmap map = read(assets, "earth.png");
         if (map == null) map = fallback();
-        Bitmap lights = read(assets, "lights.png");
+        Texture surface = new Texture(map);
+        Bitmap lampMap = read(assets, "lights.png");
+        Texture lights = lampMap == null ? null : new Texture(lampMap);
         Bitmap result = Bitmap.createBitmap(n, n, Bitmap.Config.ARGB_8888);
         int[] row = new int[n];
         double sin = Math.sin(.42), cos = Math.cos(.42);
@@ -90,7 +92,7 @@ final class EarthView extends View {
                 double lon = Math.atan2(u, z*cos - v*sin) + .90;
                 double x = (lon / (2*Math.PI) + 1.5) % 1;
                 double y = .5 - lat / Math.PI;
-                int color = sample(map, x, y);
+                int color = sample(surface, x, y);
                 int glow = lights == null ? 0 : Color.red(sample(lights, x, y));
                 double light = lights == null ? .22 + .35*z : .065 + .15*z;
                 double rim = 1 - z;
@@ -106,13 +108,26 @@ final class EarthView extends View {
 
     private static int channel(double value) { return Math.min(255, (int)value); }
 
-    private static int sample(Bitmap b, double u, double v) {
-        int w = b.getWidth(), h = b.getHeight();
+    // Bulk read avoids crossing the bitmap API eight times per globe pixel.
+    private static final class Texture {
+        final int w, h;
+        final int[] pixels;
+        Texture(Bitmap bitmap) {
+            w = bitmap.getWidth();
+            h = bitmap.getHeight();
+            pixels = new int[w*h];
+            bitmap.getPixels(pixels, 0, w, 0, 0, w, h);
+            bitmap.recycle();
+        }
+    }
+
+    private static int sample(Texture b, double u, double v) {
+        int w = b.w, h = b.h;
         double x = u*w, y = Math.max(0, Math.min(h-1, v*h));
         int a = (int)x % w, d = (int)y, next = Math.min(d+1, h-1);
         float f = (float)(x-Math.floor(x)), g = (float)(y-d);
-        int c0 = b.getPixel(a,d), c1 = b.getPixel((a+1)%w,d);
-        int c2 = b.getPixel(a,next), c3 = b.getPixel((a+1)%w,next);
+        int c0 = b.pixels[d*w+a], c1 = b.pixels[d*w+(a+1)%w];
+        int c2 = b.pixels[next*w+a], c3 = b.pixels[next*w+(a+1)%w];
         int out = 0xff000000;
         for (int k=0; k<=16; k+=8) {
             int value = Math.round(((c0>>k&255)*(1-f)+(c1>>k&255)*f)*(1-g)
