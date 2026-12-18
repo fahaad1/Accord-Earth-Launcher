@@ -7,7 +7,7 @@ android {
     defaultConfig {
         applicationId 'com.fahaad1.orbitdash'
         minSdk 23
-        targetSdk 28
+        targetSdk 35
         versionCode 8
         versionName '0.8'
     }

@@ -54,7 +54,9 @@ final class Updates {
     void resume(){
         active=true;
         if(!registered){
-            a.registerReceiver(network,new IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION));
+            IntentFilter filter=new IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION);
+            if(Build.VERSION.SDK_INT>=33) a.registerReceiver(network,filter,Context.RECEIVER_NOT_EXPORTED);
+            else a.registerReceiver(network,filter);
             registered=true;
         }
         if(waiting){
