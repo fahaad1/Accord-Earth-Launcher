@@ -62,6 +62,17 @@ public class MainActivity extends Activity implements LocationListener {
         unit = row(panel, 11);
         unit.setGravity(Gravity.CENTER_HORIZONTAL | Gravity.TOP);
         unit.setTextColor(0xff92cdee);
+        TextView owner = new TextView(this);
+        owner.setText("صاحب المشروع  •  فهاد القحطاني");
+        owner.setTextDirection(View.TEXT_DIRECTION_RTL);
+        owner.setTextColor(0xffe2f3ff);
+        owner.setSingleLine(true);
+        owner.setGravity(Gravity.CENTER);
+        android.graphics.drawable.GradientDrawable backing = new android.graphics.drawable.GradientDrawable();
+        backing.setColor(0xd9091629);
+        owner.setBackground(backing);
+        FrameLayout.LayoutParams credit = new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.RIGHT);
+        root.addView(owner, credit);
         shade = new View(this);
         shade.setBackgroundColor(0x63000000);
         shade.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
@@ -73,6 +84,18 @@ public class MainActivity extends Activity implements LocationListener {
                 panel.setLayoutParams(new FrameLayout.LayoutParams(width, -1));
             }
             float size = Dashboard.baseSize(r-l, b-t);
+            int gap = Math.round(size * 0.8f);
+            float font = size * 1.04f;
+            android.text.TextPaint probe = new android.text.TextPaint(owner.getPaint());
+            probe.setTextSize(font);
+            float measured = probe.measureText(owner.getText().toString());
+            owner.setTextSize(0, font * Math.min(1f, (r-l)*0.52f / measured));
+            backing.setCornerRadius(size * 0.65f);
+            owner.setPadding(gap, gap/3, gap, gap/3);
+            if (credit.rightMargin != gap) {
+                credit.setMargins(0, 0, gap, gap);
+                owner.setLayoutParams(credit);
+            }
             badge.setTextSize(0, size * 1.18f);
             panels.decorate(badge, prefs.getString("make", ""), Math.round(size*1.5f));
             clock.setTextSize(0, Dashboard.clockSize(r-l, b-t, clockLevel));

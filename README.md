@@ -1,14 +1,20 @@
 # Orbit Dash
 
+**صاحب المشروع • فهاد القحطاني**
+
+[تحميل Orbit Dash 0.6 للأندرويد (APK)](https://github.com/fahaad1/Accord-Earth-Launcher/releases/download/v0.6/Orbit-Dash-0.6.apk)
+
+يظهر توقيع صاحب المشروع أسفل اليمين بشكل ثابت، حتى عند إخفاء اسم السيارة.
+
 [![Build APK](https://github.com/fahaad1/Accord-Earth-Launcher/actions/workflows/build.yml/badge.svg)](https://github.com/fahaad1/Accord-Earth-Launcher/actions/workflows/build.yml)
 
 واجهة أفقية لشاشات أندرويد في السيارة، تتيح لك عرض اسم سيارتك فوق الساعة. تعرض الأرض ليلًا والوقت والتاريخ بالعربي وسرعة GPS التقريبية. تُفتح كتطبيق مستقل ولا تستبدل الشاشة الرئيسية للنظام.
 
-[تحميل نسخة تجريبية](https://github.com/fahaad1/Accord-Earth-Launcher/actions/workflows/build.yml) · [الإبلاغ عن مشكلة](https://github.com/fahaad1/Accord-Earth-Launcher/issues/new?body=Head%20unit%20%2F%20%D8%A7%D9%84%D8%B4%D8%A7%D8%B4%D8%A9%3A%0AAndroid%20version%20%2F%20%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%D8%A3%D9%86%D8%AF%D8%B1%D9%88%D9%8A%D8%AF%3A%0AResolution%20%2F%20%D8%A7%D9%84%D8%AF%D9%82%D8%A9%3A%0ABuild%20%2F%20%D8%B1%D9%82%D9%85%20%D8%A7%D9%84%D8%A8%D9%86%D8%A7%D8%A1%3A%0ASteps%20%2F%20%D8%A7%D9%84%D8%AE%D8%B7%D9%88%D8%A7%D8%AA%3A%0AExpected%20%2F%20%D8%A7%D9%84%D9%85%D8%AA%D9%88%D9%82%D8%B9%3A%0AActual%20%2F%20%D8%A7%D9%84%D9%86%D8%AA%D9%8A%D8%AC%D8%A9%3A%0A) · [English](#english)
+[تحميل نسخة تجريبية](https://github.com/fahaad1/Accord-Earth-Launcher/releases/download/v0.6/Orbit-Dash-0.6.apk) · [الإبلاغ عن مشكلة](https://github.com/fahaad1/Accord-Earth-Launcher/issues/new?body=Head%20unit%20%2F%20%D8%A7%D9%84%D8%B4%D8%A7%D8%B4%D8%A9%3A%0AAndroid%20version%20%2F%20%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%D8%A3%D9%86%D8%AF%D8%B1%D9%88%D9%8A%D8%AF%3A%0AResolution%20%2F%20%D8%A7%D9%84%D8%AF%D9%82%D8%A9%3A%0ABuild%20%2F%20%D8%B1%D9%82%D9%85%20%D8%A7%D9%84%D8%A8%D9%86%D8%A7%D8%A1%3A%0ASteps%20%2F%20%D8%A7%D9%84%D8%AE%D8%B7%D9%88%D8%A7%D8%AA%3A%0AExpected%20%2F%20%D8%A7%D9%84%D9%85%D8%AA%D9%88%D9%82%D8%B9%3A%0AActual%20%2F%20%D8%A7%D9%84%D9%86%D8%AA%D9%8A%D8%AC%D8%A9%3A%0A) · [English](#english)
 
-## تجربة 0.5
+## تجربة 0.6
 
-تظهر الماركات في شبكة بثلاثة أعمدة. اضغط على الساعة لتعديل أحجام الأرض والساعة والوضع الليلي مباشرة. يوضح اللون الأزرق الخيار الحالي. تثبّت نسخة Orbit Dash 0.5 كتطبيق منفصل بإعدادات جديدة.
+تظهر الماركات في شبكة بثلاثة أعمدة. اضغط على الساعة لتعديل أحجام الأرض والساعة والوضع الليلي مباشرة. يوضح اللون الأزرق الخيار الحالي. تثبّت نسخة Orbit Dash 0.6 كتطبيق منفصل بإعدادات جديدة.
 
 عند الفتح الأول اختر ماركة السيارة من 30 ماركة، أو اختر «اسم مخصص» لكتابة اسمك المفضل مثل «هوندا أكورد 2022». يمكنك تخطّي الاختيار. اضغط على الاسم فوق الساعة أو اختر زر السيارة من إعدادات الساعة لتغييره أو إخفائه. يُحفظ اختيارك محليًا لتخصيص العرض فقط ولا يربط التطبيق بأنظمة السيارة.
 
@@ -20,8 +26,8 @@
 
 ## تجربة التطبيق
 
-1. والسيارة متوقفة، افتح رابط التحميل وسجّل دخولك إلى GitHub. اختر أحدث عملية بناء ناجحة على فرع `feature/orbit-dash-0.5` بعلامة خضراء.
-2. من **Artifacts** نزّل **Accord-Earth** وفك ضغط الملف. انقل ملف APK إلى الشاشة وثبّته، ثم افتح **Orbit Dash**.
+1. والسيارة متوقفة، [نزّل ملف APK مباشرة](https://github.com/fahaad1/Accord-Earth-Launcher/releases/download/v0.6/Orbit-Dash-0.6.apk).
+2. ثبّت التطبيق وافتح **Orbit Dash 0.6**. تقدر تحتفظ بالنسخة السابقة.
 3. فعّل الموقع الدقيق لعرض السرعة. تقدر تستخدم الساعة والتاريخ بدون الموقع.
 
 يحتاج التطبيق أندرويد 6 أو أحدث. يظهر تاريخ أم القرى من أندرويد 7. التوافق مع الشاشات الأخرى يحتاج تجربة.
@@ -38,9 +44,9 @@
 
 A landscape Android dashboard for car head units. It displays a night Earth view, a 24-hour clock, Arabic or English Gregorian and Umm al-Qura dates, and estimated GPS speed in km/h. It opens as a standalone app. It does not register as a default Android Home app.
 
-**0.5 preview.** Install alongside earlier builds. Choose one of 30 makes, enter a custom name or skip. Tap the name above the clock or tap the Car button in settings to edit or hide it. Your choice stays on the device and only changes the displayed label. Tap the clock while parked to switch language, choose from three clock sizes and three Earth sizes, set night dimming or access GPS settings. Auto dims only this dashboard from 18:00 until 06:00 local device time. Choose On or Off to override it. Settings persist locally. The static globe uses brighter terrain, a soft blue rim and mipmaps.
+**0.6 preview.** Install alongside earlier builds. Choose one of 30 makes, enter a custom name or skip. Tap the name above the clock or tap the Car button in settings to edit or hide it. Your choice stays on the device and only changes the displayed label. Tap the clock while parked to switch language, choose from three clock sizes and three Earth sizes, set night dimming or access GPS settings. Auto dims only this dashboard from 18:00 until 06:00 local device time. Choose On or Off to override it. Settings persist locally. The static globe uses brighter terrain, a soft blue rim and mipmaps.
 
-**Try a debug build.** Sign in to GitHub, open [Build APK](https://github.com/fahaad1/Accord-Earth-Launcher/actions/workflows/build.yml), choose a successful run on `feature/orbit-dash-0.5` and download **Accord-Earth** under **Artifacts**. Extract the ZIP and install the APK while parked. Android 6+ is required. The Hijri date requires Android 7+.
+[Download the preview APK](https://github.com/fahaad1/Accord-Earth-Launcher/releases/download/v0.6/Orbit-Dash-0.6.apk) and install while parked. Android 6+ is required. The Hijri date requires Android 7+.
 
 **Location and privacy.** Precise location enables speed readings. The app requests GPS updates while active and removes the listener on pause. It declares no internet permission. A dash means no current speed reading. Rounded readings of 0–2 km/h display as zero, including very slow movement. GPS may drift at rest. Use the vehicle speedometer for driving.
 
