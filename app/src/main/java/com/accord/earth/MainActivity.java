@@ -43,6 +43,7 @@ public class MainActivity extends Activity implements LocationListener {
         root.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
         earth = new EarthView(this);
         root.addView(earth);
+        earth.setOnClickListener(v -> panels.apps(english));
         LinearLayout panel = new LinearLayout(this);
         panel.setOrientation(LinearLayout.VERTICAL);
         root.addView(panel);
@@ -144,7 +145,27 @@ public class MainActivity extends Activity implements LocationListener {
                 if (key.equals("clock")) clockLevel=level;
                 if (key.equals("night")) night=level;
                 refresh();
-            }, () -> selectVehicle(false), () -> {toggleLanguage(); settings();}, this::gpsSettings);
+            }, () -> selectVehicle(false), () -> {toggleLanguage(); settings();}, this::gpsSettings,
+            this::homeSettings, () -> panels.apps(english));
+    }
+
+    @Override protected void onNewIntent(android.content.Intent intent) {
+        super.onNewIntent(intent);
+        if (intent.hasCategory(android.content.Intent.CATEGORY_HOME) && prefs.contains("make")) panels.close();
+    }
+
+    private void homeSettings() {
+        for (String action : new String[]{android.provider.Settings.ACTION_HOME_SETTINGS,
+                android.provider.Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS,
+                android.provider.Settings.ACTION_SETTINGS}) {
+            try {
+                startActivity(new android.content.Intent(action));
+                return;
+            } catch (android.content.ActivityNotFoundException | SecurityException unavailable) {
+                // Some head units expose only the general settings activity.
+            }
+        }
+        Toast.makeText(this, english ? "Home settings unavailable" : "إعدادات الواجهة غير متاحة", Toast.LENGTH_LONG).show();
     }
 
     private void gpsSettings() {
@@ -168,6 +189,7 @@ public class MainActivity extends Activity implements LocationListener {
     }
 
     private void refresh() {
+        earth.setContentDescription(english ? "Apps" : "التطبيقات");
         badge.setText(Vehicle.label(prefs.getString("make", ""), prefs.getString("custom", ""), english));
         panels.decorate(badge,prefs.getString("make",""),Math.round(badge.getTextSize()*1.27f));
         badge.setContentDescription(badge.getText() + (english ? ", change car make" : "، تغيير ماركة السيارة"));

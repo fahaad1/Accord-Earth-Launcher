@@ -25,7 +25,7 @@ jobs:
           name: Accord-Earth
           path: app/build/outputs/apk/debug/*.apk
   publish-preview:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Publish Orbit Dash 0.6 preview with project owner credit'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Publish Orbit Dash 0.7 preview with optional Home launcher'
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -39,10 +39,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          mv app-debug.apk Orbit-Dash-0.6.apk
-          unzip -tq Orbit-Dash-0.6.apk
-          "$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)" verify Orbit-Dash-0.6.apk
-          sha256sum Orbit-Dash-0.6.apk > SHA256SUMS.txt
-          gh release create v0.6 Orbit-Dash-0.6.apk SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Orbit Dash 0.6" --notes "صاحب المشروع • فهاد القحطاني
+          mv app-debug.apk Orbit-Dash-0.7.apk
+          unzip -tq Orbit-Dash-0.7.apk
+          "$(find "$ANDROID_HOME/build-tools" -name aapt | sort -V | tail -1)" dump xmltree Orbit-Dash-0.7.apk AndroidManifest.xml > manifest.txt
+          for category in HOME DEFAULT LAUNCHER; do grep -F "android.intent.category.$category" manifest.txt; done
+          "$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)" verify Orbit-Dash-0.7.apk
+          sha256sum Orbit-Dash-0.7.apk > SHA256SUMS.txt
+          gh release create v0.7 Orbit-Dash-0.7.apk SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Orbit Dash 0.7" --notes "صاحب المشروع • فهاد القحطاني
 
-          نسخة تجريبية لشاشات أندرويد 6 وأحدث. يظهر توقيع صاحب المشروع أسفل اليمين بشكل مستقل عن اسم السيارة. ثبّت التطبيق والسيارة متوقفة. يمكن الاحتفاظ بالنسخة السابقة."
+          نسخة تجريبية لشاشات أندرويد 6 وأحدث. اضغط على الساعة ثم الواجهة الرئيسية لاختيار التطبيق أو الرجوع للواجهة السابقة. اضغط على الأرض لفتح التطبيقات. يعتمد التشغيل التلقائي على دعم الشاشة. ثبّت التطبيق والسيارة متوقفة. يمكن الاحتفاظ بالنسخة السابقة."

@@ -187,8 +187,36 @@ final class Panels {
             paint(group[i],i==current);
         }
     }
+    void apps(boolean english) {
+        start(english,english?"Apps":"التطبيقات",()->{});
+        android.content.Intent query=new android.content.Intent(android.content.Intent.ACTION_MAIN)
+            .addCategory(android.content.Intent.CATEGORY_LAUNCHER);
+        android.content.pm.PackageManager pm=a.getPackageManager();
+        List<android.content.pm.ResolveInfo> entries=new ArrayList<>(pm.queryIntentActivities(query,0));
+        Collections.sort(entries,new android.content.pm.ResolveInfo.DisplayNameComparator(pm));
+        int count=0;
+        LinearLayout line=null;
+        for(android.content.pm.ResolveInfo item:entries) {
+            android.content.pm.ActivityInfo info=item.activityInfo;
+            if(!info.exported || info.packageName.equals(a.getPackageName())) continue;
+            if(count++%3==0) line=row(body);
+            button(line,item.loadLabel(pm).toString(),1,64,()->{
+                try {
+                    a.startActivity(android.content.Intent.makeMainActivity(
+                        new android.content.ComponentName(info.packageName,info.name)));
+                    close();
+                } catch(android.content.ActivityNotFoundException | SecurityException unavailable) {
+                    Toast.makeText(a,t("تعذّر فتح التطبيق","App unavailable"),Toast.LENGTH_SHORT).show();
+                }
+            });
+        }
+        if(count==0) body.addView(text(t("لا توجد تطبيقات متاحة","No apps available"),18,MUTED));
+        paint(button(row(root),t("إغلاق","Close"),1,52,this::close),true);
+        show(570);
+    }
+
     void settings(boolean english,String name,int globe,int clock,int night,Update update,
-                  Runnable car,Runnable language,Runnable gps) {
+                  Runnable car,Runnable language,Runnable gps,Runnable home,Runnable apps) {
         start(english,t("إعدادات العرض","Display settings"),()->{});
         LinearLayout top=row(body);
         button(top,name,1.5f,60,()->{close();car.run();}).setContentDescription(t("ماركة السيارة","Car make")+" "+name);
@@ -201,7 +229,10 @@ final class Panels {
         options(t("الوضع الليلي","Night mode"),"night",en?new String[]{"Auto","Off","On"}:
             new String[]{"تلقائي","إيقاف","تشغيل"},night,update);
         body.addView(text(t("التعتيم التلقائي من ٦ مساءً إلى ٦ صباحًا","Auto dims the dashboard from 6 PM to 6 AM"),15,MUTED),-1,px(41));
-        paint(button(row(root),t("تم","Done"),1,52,this::close),true);
+        LinearLayout bar=row(root);
+        button(bar,t("الواجهة الرئيسية","Home app"),1.4f,52,()->{close();home.run();});
+        button(bar,t("التطبيقات","Apps"),1,52,()->{close();apps.run();});
+        paint(button(bar,t("تم","Done"),1,52,this::close),true);
         show(495);
     }
 }
