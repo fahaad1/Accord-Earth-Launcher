@@ -7,6 +7,18 @@ public class DashboardTest {
     }
 
     public static void main(String[] args) {
+        for (Vehicle.Make m : Vehicle.Make.values()) {
+            if (!Vehicle.label(m.name(), "", true).equals(m.en)
+                    || !Vehicle.label(m.name(), "", false).equals(m.ar)
+                    || m.en.isEmpty() || m.ar.isEmpty()) throw new AssertionError(m);
+        }
+        if (!Vehicle.label("TOYOTA", "", false).equals("تويوتا")
+                || !Vehicle.label("HONDA", "", true).equals("Honda")
+                || !Vehicle.label("custom", "  أكورد 2022 ", false).equals("أكورد 2022")
+                || !Vehicle.label("", "", false).equals("Orbit Dash")
+                || !Vehicle.label("unknown", "", true).equals("Orbit Dash"))
+            throw new AssertionError("vehicle selection");
+        System.out.println("Verified vehicle labels in both languages: " + Vehicle.Make.values().length);
         expect("36", 10, 0);
         expect("0", 0, 1);
         expect("0", .2f, 4_999_999_999L);

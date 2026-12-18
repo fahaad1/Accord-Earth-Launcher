@@ -5,17 +5,17 @@ android {
     compileSdk 35
 
     defaultConfig {
-        applicationId 'com.accord.earth.preview03'
+        applicationId 'com.fahaad1.orbitdash'
         minSdk 23
         targetSdk 28
-        versionCode 3
-        versionName '0.3'
+        versionCode 4
+        versionName '0.4'
     }
 }
 
 // Run the same pure Java checks on every Android build, including Build APK.
 def compileChecks = tasks.register('compileDashboardChecks', JavaCompile) {
-    source files('src/main/java/com/accord/earth/Dashboard.java', '../checks/DashboardTest.java')
+    source files('src/main/java/com/accord/earth/Dashboard.java', 'src/main/java/com/accord/earth/Vehicle.java', '../checks/DashboardTest.java')
     classpath = files()
     destinationDirectory.set(layout.buildDirectory.dir('dashboard-checks'))
     options.encoding = 'UTF-8'

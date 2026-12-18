@@ -21,7 +21,7 @@ public class MainActivity extends Activity implements LocationListener {
     private SharedPreferences prefs;
     private LocationManager gps;
     private EarthView earth;
-    private TextView clock, date, speed, unit;
+    private TextView badge, clock, date, speed, unit;
     private boolean english, active;
     private int globe, clockLevel, night;
     private View shade;
@@ -44,10 +44,15 @@ public class MainActivity extends Activity implements LocationListener {
         LinearLayout panel = new LinearLayout(this);
         panel.setOrientation(LinearLayout.VERTICAL);
         root.addView(panel);
+        badge = row(panel, 11);
+        badge.setTextColor(0xff92cdee);
+        badge.setSingleLine(true);
+        badge.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        badge.setOnClickListener(v -> selectVehicle(false));
         clock = row(panel, 22);
         date = row(panel, 25);
-        speed = row(panel, 36);
-        unit = row(panel, 17);
+        speed = row(panel, 31);
+        unit = row(panel, 11);
         unit.setGravity(Gravity.CENTER_HORIZONTAL | Gravity.TOP);
         unit.setTextColor(0xff92cdee);
         shade = new View(this);
@@ -61,16 +66,15 @@ public class MainActivity extends Activity implements LocationListener {
                 panel.setLayoutParams(new FrameLayout.LayoutParams(width, -1));
             }
             float size = Dashboard.baseSize(r-l, b-t);
+            badge.setTextSize(0, size * 1.18f);
             clock.setTextSize(0, Dashboard.clockSize(r-l, b-t, clockLevel));
             date.setTextSize(0, size);
-            speed.setTextSize(0, size * 5.5f);
+            speed.setTextSize(0, size * 5.0f);
             unit.setTextSize(0, size);
         });
         setContentView(root);
         refresh();
-        if (state == null && !permitted() && !prefs.getBoolean("asked", false)) {
-            requestGps();
-        }
+        if (!prefs.contains("make")) selectVehicle(true);
     }
 
     private TextView row(LinearLayout panel, int weight) {
@@ -94,16 +98,83 @@ public class MainActivity extends Activity implements LocationListener {
             }).setNegativeButton(english ? "Cancel" : "إلغاء", null).show();
     }
 
+    private void selectVehicle(boolean first) {
+        Vehicle.Make[] makes = Vehicle.Make.values();
+        String[] names = new String[makes.length + 1];
+        String key = prefs.getString("make", "");
+        int selected = -1;
+        for (int i = 0; i < makes.length; i++) {
+            names[i] = makes[i].title(english);
+            if (makes[i].name().equals(key)) selected = i;
+        }
+        names[makes.length] = english ? "Other…" : "ماركة أخرى…";
+        if ("custom".equals(key)) selected = makes.length;
+        AlertDialog.Builder builder = new AlertDialog.Builder(this)
+            .setTitle(english ? "Choose your car make" : "وش ماركة سيارتك؟")
+            .setSingleChoiceItems(names, selected, (dialog, index) -> {
+                dialog.dismiss();
+                if (index == makes.length) customVehicle(first);
+                else saveVehicle(makes[index].name(), "", first);
+            })
+            .setNegativeButton(first ? (english ? "Skip" : "تخطّي") : (english ? "Cancel" : "إلغاء"),
+                (dialog, which) -> { if (first) saveVehicle("", "", true); })
+            .setOnCancelListener(dialog -> { if (first) saveVehicle("", "", true); });
+        if (first) {
+            builder.setNeutralButton(english ? "العربية" : "English", (dialog, which) -> {
+                english = !english;
+                prefs.edit().putBoolean("english", english).apply();
+                refresh();
+                selectVehicle(true);
+            });
+        } else {
+            builder.setNeutralButton(english ? "Hide make" : "إخفاء الماركة",
+                (dialog, which) -> saveVehicle("", "", false));
+        }
+        builder.show();
+    }
+
+    private void customVehicle(boolean first) {
+        EditText field = new EditText(this);
+        field.setSingleLine(true);
+        field.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(24)});
+        field.setHint(english ? "e.g. Toyota Camry" : "مثلاً تويوتا كامري");
+        field.setText(prefs.getString("custom", ""));
+        field.setSelection(field.length());
+        AlertDialog dialog = new AlertDialog.Builder(this)
+            .setTitle(english ? "Car name" : "اسم السيارة")
+            .setView(field)
+            .setPositiveButton(english ? "Save" : "حفظ", null)
+            .setNegativeButton(english ? "Back" : "رجوع", (d, i) -> selectVehicle(first))
+            .setOnCancelListener(d -> selectVehicle(first)).show();
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            String name = field.getText().toString().trim();
+            if (name.isEmpty()) {
+                field.setError(english ? "Enter a name" : "اكتب اسم السيارة");
+                return;
+            }
+            dialog.dismiss();
+            saveVehicle("custom", name, first);
+        });
+    }
+
+    private void saveVehicle(String key, String custom, boolean first) {
+        prefs.edit().putString("make", key).putString("custom", custom).apply();
+        refresh();
+        if (first && !permitted() && !prefs.getBoolean("asked", false)) requestGps();
+    }
+
     private void settings() {
         String[] items = {
             english ? "العربية" : "English",
             english ? "Earth size" : "حجم الأرض",
             english ? "Clock size" : "حجم الساعة",
             english ? "Night mode" : "الوضع الليلي",
-            english ? "GPS settings" : "إعدادات الموقع"
+            english ? "GPS settings" : "إعدادات الموقع",
+            english ? "Car make" : "ماركة السيارة"
         };
         new AlertDialog.Builder(this).setTitle(english ? "Display" : "العرض")
             .setItems(items, (dialog, i) -> {
+                if (i == 5) { selectVehicle(false); return; }
                 if (i == 0) english = !english;
                 if (i == 1) {
                     choose(items[i], english ? new String[]{"Full", "Large", "Zoomed"}
@@ -141,6 +212,8 @@ public class MainActivity extends Activity implements LocationListener {
     }
 
     private void refresh() {
+        badge.setText(Vehicle.label(prefs.getString("make", ""), prefs.getString("custom", ""), english));
+        badge.setContentDescription(badge.getText() + (english ? ", change car make" : "، تغيير ماركة السيارة"));
         earth.setLevel(globe);
         if (earth.getWidth() > 0) {
             clock.setTextSize(0, Dashboard.clockSize(earth.getWidth(), earth.getHeight(), clockLevel));
