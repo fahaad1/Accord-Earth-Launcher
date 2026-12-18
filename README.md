@@ -4,6 +4,15 @@
 
 [تحميل Orbit Dash 0.8 للأندرويد (APK)](https://github.com/fahaad1/Accord-Earth-Launcher/releases/download/v0.8/Orbit-Dash-0.8.apk)
 
+![واجهة Orbit Dash الليلية على شاشة هوندا أكورد 2022](docs/Orbit-Night.jpg)
+
+<details>
+<summary>إعدادات العرض على شاشة السيارة · Display settings</summary>
+
+![خيارات حجم الأرض والساعة والوضع الليلي وفحص التحديثات](docs/Orbit-Settings.jpg)
+
+</details>
+
 بدأت الفكرة من شاشة أندرويد في أكورد 2022. كيف تظهر على شاشتك؟
 
 [شارك تجربتك بالعربي أو الإنجليزي](https://github.com/fahaad1/Accord-Earth-Launcher/issues/2) · [شارك على X](https://twitter.com/intent/tweet?text=%D9%85%D9%86%20%D8%B4%D8%A7%D8%B4%D8%A9%20%D8%A3%D9%83%D9%88%D8%B1%D8%AF%202022%20%D8%A8%D8%AF%D8%A3%D8%AA%20%D9%81%D9%83%D8%B1%D8%A9%20Orbit%20Dash%20%F0%9F%8C%8D%0A%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%84%D8%B4%D8%A7%D8%B4%D8%A7%D8%AA%20%D8%A3%D9%86%D8%AF%D8%B1%D9%88%D9%8A%D8%AF%20%D9%8A%D8%AC%D9%85%D8%B9%20%D8%A7%D9%84%D8%B3%D8%A7%D8%B9%D8%A9%20%D9%88%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%20%D8%A7%D9%84%D9%87%D8%AC%D8%B1%D9%8A%20%D9%88%D8%A7%D9%84%D9%85%D9%8A%D9%84%D8%A7%D8%AF%D9%8A%20%D9%88%D8%B3%D8%B1%D8%B9%D8%A9%20GPS%20%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9.%20%D9%8A%D8%AF%D8%B9%D9%85%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%20%D9%88%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A.%0A%D8%AC%D8%B1%D9%91%D8%A8%D9%87%20%D9%88%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9%20%D9%88%D8%A7%D9%82%D9%81%D8%A9%20%D9%88%D8%B9%D9%84%D9%91%D9%85%D9%86%D9%8A%20%D9%88%D8%B4%20%D9%86%D9%88%D8%B9%20%D8%B4%D8%A7%D8%B4%D8%AA%D9%83%20%D9%88%D9%87%D9%84%20%D8%B8%D9%87%D8%B1%20%D9%83%D9%84%20%D8%B4%D9%8A%D8%A1%20%D8%A8%D9%88%D8%B6%D9%88%D8%AD%D8%9F%0Ahttps%3A%2F%2Fgithub.com%2Ffahaad1%2FAccord-Earth-Launcher%2Fissues%2F2) · [شارك على تيليجرام](https://t.me/share/url?url=https%3A%2F%2Fgithub.com%2Ffahaad1%2FAccord-Earth-Launcher%2Fissues%2F2&text=%D8%AC%D8%B1%D9%91%D8%A8%20Orbit%20Dash%20%D8%B9%D9%84%D9%89%20%D8%B4%D8%A7%D8%B4%D8%A9%20%D8%A3%D9%86%D8%AF%D8%B1%D9%88%D9%8A%D8%AF%20%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9%20%D9%88%D8%B4%D8%A7%D8%B1%D9%83%D9%86%D8%A7%20%D9%86%D9%88%D8%B9%20%D8%B4%D8%A7%D8%B4%D8%AA%D9%83)
