@@ -1,7 +1,7 @@
 {
-  "code": 8,
-  "version": "0.8",
-  "sha256": "ec8a4a119674be4d6501fff6b1daac48e1462bfac1d24a27187654d35e7f8863",
-  "ar": "فحص تلقائي عند الاتصال وفحص يدوي من الساعة، مع التحقق من توقيع التحديث.",
-  "en": "Automatic and manual update checks with package and signature verification."
+  "code": 9,
+  "version": "0.9",
+  "sha256": "3768610e1cbe087ca26c5900c1e78d1f3963ffb6d852075247f97b890bbb2d1a",
+  "ar": "ساعة بنظام 12 ساعة وبطاقة الصوت وتحسينات في واجهة العرض.",
+  "en": "12-hour clock, media controls, and dashboard refinements."
 }

@@ -2,7 +2,7 @@
 
 **صاحب المشروع • فهاد القحطاني**
 
-[تحميل Orbit Dash 0.8 للأندرويد (APK)](https://github.com/fahaad1/Accord-Earth-Launcher/releases/download/v0.8/Orbit-Dash-0.8.apk)
+[تحميل Orbit Dash 0.9 للأندرويد (APK)](https://github.com/fahaad1/Accord-Earth-Launcher/releases/download/v0.9/Orbit-Dash-0.9.apk)
 
 ![واجهة Orbit Dash الليلية على شاشة هوندا أكورد 2022](docs/Orbit-Night.jpg)
 
@@ -31,9 +31,11 @@ Orbit Dash and the phone GPS speedometer both displayed **127 km/h** in this pho
 
 واجهة أفقية لشاشات أندرويد في السيارة، تتيح لك عرض اسم سيارتك فوق الساعة. تعرض الأرض ليلًا والوقت والتاريخ بالعربي وسرعة GPS التقريبية. تعمل كتطبيق مستقل أو واجهة رئيسية اختيارية.
 
-[تحميل نسخة تجريبية](https://github.com/fahaad1/Accord-Earth-Launcher/releases/download/v0.8/Orbit-Dash-0.8.apk) · [الإبلاغ عن مشكلة](https://github.com/fahaad1/Accord-Earth-Launcher/issues/new?body=Head%20unit%20%2F%20%D8%A7%D9%84%D8%B4%D8%A7%D8%B4%D8%A9%3A%0AAndroid%20version%20%2F%20%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%D8%A3%D9%86%D8%AF%D8%B1%D9%88%D9%8A%D8%AF%3A%0AResolution%20%2F%20%D8%A7%D9%84%D8%AF%D9%82%D8%A9%3A%0ABuild%20%2F%20%D8%B1%D9%82%D9%85%20%D8%A7%D9%84%D8%A8%D9%86%D8%A7%D8%A1%3A%0ASteps%20%2F%20%D8%A7%D9%84%D8%AE%D8%B7%D9%88%D8%A7%D8%AA%3A%0AExpected%20%2F%20%D8%A7%D9%84%D9%85%D8%AA%D9%88%D9%82%D8%B9%3A%0AActual%20%2F%20%D8%A7%D9%84%D9%86%D8%AA%D9%8A%D8%AC%D8%A9%3A%0A) · [English](#english)
+[تحميل نسخة تجريبية](https://github.com/fahaad1/Accord-Earth-Launcher/releases/download/v0.9/Orbit-Dash-0.9.apk) · [الإبلاغ عن مشكلة](https://github.com/fahaad1/Accord-Earth-Launcher/issues/new?body=Head%20unit%20%2F%20%D8%A7%D9%84%D8%B4%D8%A7%D8%B4%D8%A9%3A%0AAndroid%20version%20%2F%20%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%D8%A3%D9%86%D8%AF%D8%B1%D9%88%D9%8A%D8%AF%3A%0AResolution%20%2F%20%D8%A7%D9%84%D8%AF%D9%82%D8%A9%3A%0ABuild%20%2F%20%D8%B1%D9%82%D9%85%20%D8%A7%D9%84%D8%A8%D9%86%D8%A7%D8%A1%3A%0ASteps%20%2F%20%D8%A7%D9%84%D8%AE%D8%B7%D9%88%D8%A7%D8%AA%3A%0AExpected%20%2F%20%D8%A7%D9%84%D9%85%D8%AA%D9%88%D9%82%D8%B9%3A%0AActual%20%2F%20%D8%A7%D9%84%D9%86%D8%AA%D9%8A%D8%AC%D8%A9%3A%0A) · [English](#english)
 
 ## التحديثات
+
+**0.9 التجريبية:** ساعة بنظام 12 ساعة، وعبارة «الحياة أمل» بجانب وحدة السرعة، وبطاقة الصوت للتشغيل والإيقاف المؤقت. يمكن تثبيت 0.9 كتحديث فوق 0.8.
 
 تتثبت 0.8 بجانب النسخة القديمة، وتحتاج ضبط خياراتك مرة أخرى. إذا كانت 0.7 واجهتك الرئيسية، اختر 0.8 بدلها من إعدادات الساعة. بداية من 0.8 أصبحت الحزمة ثابتة والتوقيع موحدًا.
 
