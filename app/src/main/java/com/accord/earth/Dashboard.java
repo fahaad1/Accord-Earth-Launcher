@@ -1,6 +1,21 @@
 package com.accord.earth;
 
 final class Dashboard {
+    static String clock(int hour, int minute, boolean english) {
+        int twelveHour = (hour + 11) % 12 + 1;
+        String period = english ? (hour < 12 ? "AM" : "PM") : (hour < 12 ? "ص" : "م");
+        return twelveHour + ":" + (minute < 10 ? "0" : "") + minute + " " + period;
+    }
+
+    static float globeLeft(int width, int height, int level, float line) {
+        float radius = radius(width, height, level);
+        float centerY = level < 2 ? height * .5f : radius;
+        float delta = line - centerY;
+        float centerX = width * (level < 2 ? .68f : .78f);
+        if (Math.abs(delta) >= radius) return centerX;
+        return centerX - (float) Math.sqrt(radius * radius - delta * delta);
+    }
+
     static String speed(float metersPerSecond, long ageNanos) {
         if (ageNanos < 0 || ageNanos >= 5_000_000_000L ||
                 metersPerSecond < 0 || Float.isNaN(metersPerSecond) || Float.isInfinite(metersPerSecond)) {

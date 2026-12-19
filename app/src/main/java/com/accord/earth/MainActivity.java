@@ -2,6 +2,11 @@ package com.accord.earth;
 
 import android.Manifest;
 import android.app.Activity;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.graphics.Typeface;
 
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
@@ -13,6 +18,7 @@ import android.os.*;
 import android.view.*;
 import android.widget.*;
 import java.text.SimpleDateFormat;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
 
@@ -23,7 +29,14 @@ public class MainActivity extends Activity implements LocationListener {
     private Updates updates;
     private LocationManager gps;
     private EarthView earth;
-    private TextView badge, clock, date, speed, unit;
+    private TextView badge, clock, date, speed, unit, motto, intro;
+    private MediaCard media;
+    private final Runnable hideIntro = () -> intro.setVisibility(View.GONE);
+    private final BroadcastReceiver displayWake = new BroadcastReceiver() {
+        @Override public void onReceive(Context context, Intent intent) {
+            if (active && Intent.ACTION_SCREEN_ON.equals(intent.getAction())) showIntro();
+        }
+    };
     private boolean english, active;
     private int globe, clockLevel, night;
     private View shade;
@@ -64,6 +77,14 @@ public class MainActivity extends Activity implements LocationListener {
         unit = row(panel, 11);
         unit.setGravity(Gravity.CENTER_HORIZONTAL | Gravity.TOP);
         unit.setTextColor(0xff92cdee);
+        motto = new TextView(this);
+        motto.setText("الحياة أمل");
+        motto.setTextColor(unit.getCurrentTextColor());
+        motto.setTypeface(unit.getTypeface());
+        motto.setTextDirection(View.TEXT_DIRECTION_RTL);
+        motto.setSingleLine(true);
+        motto.setIncludeFontPadding(false);
+        root.addView(motto, new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.LEFT));
         TextView owner = new TextView(this);
         owner.setText("صاحب المشروع  •  فهاد القحطاني");
         owner.setTextDirection(View.TEXT_DIRECTION_RTL);
@@ -73,8 +94,26 @@ public class MainActivity extends Activity implements LocationListener {
         android.graphics.drawable.GradientDrawable backing = new android.graphics.drawable.GradientDrawable();
         backing.setColor(0xd9091629);
         owner.setBackground(backing);
+        LinearLayout lowerRight = new LinearLayout(this);
+        lowerRight.setOrientation(LinearLayout.VERTICAL);
+        lowerRight.setGravity(Gravity.RIGHT);
         FrameLayout.LayoutParams credit = new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.RIGHT);
-        root.addView(owner, credit);
+        root.addView(lowerRight, credit);
+        media = new MediaCard(this);
+        lowerRight.addView(media.view, new LinearLayout.LayoutParams(0, -2));
+        lowerRight.addView(owner, new LinearLayout.LayoutParams(-2, -2));
+        intro = new TextView(this);
+        intro.setText("فهاد القحطاني");
+        intro.setTextColor(0xffe2f3ff);
+        intro.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        intro.setTextDirection(View.TEXT_DIRECTION_RTL);
+        intro.setGravity(Gravity.CENTER);
+        intro.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        intro.setVisibility(View.GONE);
+        android.graphics.drawable.GradientDrawable introBacking = new android.graphics.drawable.GradientDrawable();
+        introBacking.setColor(0xd9091629);
+        intro.setBackground(introBacking);
+        root.addView(intro, new FrameLayout.LayoutParams(-2, -2, Gravity.CENTER));
         shade = new View(this);
         shade.setBackgroundColor(0x63000000);
         shade.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
@@ -96,7 +135,7 @@ public class MainActivity extends Activity implements LocationListener {
             owner.setPadding(gap, gap/3, gap, gap/3);
             if (credit.rightMargin != gap) {
                 credit.setMargins(0, 0, gap, gap);
-                owner.setLayoutParams(credit);
+                lowerRight.setLayoutParams(credit);
             }
             badge.setTextSize(0, size * 1.18f);
             panels.decorate(badge, prefs.getString("make", ""), Math.round(size*1.5f));
@@ -104,11 +143,49 @@ public class MainActivity extends Activity implements LocationListener {
             date.setTextSize(0, size);
             speed.setTextSize(0, size * 5.0f);
             unit.setTextSize(0, size);
+            positionMotto(r-l, b-t);
+            media.resize(r-l, size);
+            intro.setTextSize(0, size * 1.4f);
+            intro.setPadding(gap * 2, gap, gap * 2, gap);
+            introBacking.setCornerRadius(size * .6f);
         });
         updates=new Updates(this,root,prefs);
         setContentView(root);
         refresh();
         if (!prefs.contains("make")) selectVehicle(true);
+    }
+
+    private void positionMotto(int width, int height) {
+        if (width <= 0 || height <= 0) return;
+        float size = Dashboard.baseSize(width, height);
+        float gap = size * .55f;
+        float unitRight = width * .18f + unit.getPaint().measureText(unit.getText().toString()) / 2f;
+        int lineTop = Math.round(height * .89f);
+        float earthEdge = Dashboard.globeLeft(width, height, globe, lineTop + size / 2f);
+        float left = unitRight + gap;
+        float right = Math.min(width * .50f, earthEdge) - gap;
+        float available = right - left;
+        if (available <= 0f) {
+            motto.setVisibility(View.GONE);
+            return;
+        }
+        motto.setVisibility(View.VISIBLE);
+        motto.setTextSize(0, size);
+        float textWidth = motto.getPaint().measureText(motto.getText().toString());
+        if (textWidth > available) motto.setTextSize(0, size * available / textWidth);
+        int x = Math.round((left + right - Math.min(textWidth, available)) / 2f);
+        FrameLayout.LayoutParams layout = (FrameLayout.LayoutParams) motto.getLayoutParams();
+        if (layout.leftMargin != x || layout.topMargin != lineTop) {
+            layout.leftMargin = x;
+            layout.topMargin = lineTop;
+            motto.setLayoutParams(layout);
+        }
+    }
+
+    private void showIntro() {
+        handler.removeCallbacks(hideIntro);
+        intro.setVisibility(View.VISIBLE);
+        handler.postDelayed(hideIntro, 2000);
     }
 
     private TextView row(LinearLayout panel, int weight) {
@@ -148,12 +225,14 @@ public class MainActivity extends Activity implements LocationListener {
                 if (key.equals("night")) night=level;
                 refresh();
             }, () -> selectVehicle(false), () -> {toggleLanguage(); settings();}, this::gpsSettings,
-            this::homeSettings, () -> panels.apps(english), () -> updates.check(true));
+            this::homeSettings, () -> panels.apps(english), () -> updates.check(true),
+            () -> media.openAccessSettings(english));
     }
 
     @Override protected void onNewIntent(android.content.Intent intent) {
         super.onNewIntent(intent);
-        if (intent.hasCategory(android.content.Intent.CATEGORY_HOME) && prefs.contains("make")) panels.close();
+        if (intent.hasCategory(Intent.CATEGORY_HOME) && prefs.contains("make")) panels.close();
+        if (active && intent.hasCategory(Intent.CATEGORY_LAUNCHER)) showIntro();
     }
 
     private void homeSettings() {
@@ -201,6 +280,8 @@ public class MainActivity extends Activity implements LocationListener {
             clock.setTextSize(0, Dashboard.clockSize(earth.getWidth(), earth.getHeight(), clockLevel));
         }
         unit.setText(english ? "km/h  •  GPS" : "كم/س  •  GPS");
+        positionMotto(earth.getWidth(), earth.getHeight());
+        if (active) media.refresh(english);
         minute = -1;
         update();
     }
@@ -211,8 +292,12 @@ public class MainActivity extends Activity implements LocationListener {
         if (minute == now.getTime() / 60000) return;
         minute = now.getTime() / 60000;
         Locale locale = english ? Locale.US : new Locale("ar");
-        String time = new SimpleDateFormat("HH:mm", Locale.US).format(now);
-        shade.setVisibility(Dashboard.dim(night, Integer.parseInt(time.substring(0, 2)))
+        Calendar local = Calendar.getInstance();
+        local.setTime(now);
+        int hour = local.get(Calendar.HOUR_OF_DAY);
+        String time = Dashboard.clock(hour, local.get(Calendar.MINUTE), english);
+        clock.setTextDirection(View.TEXT_DIRECTION_LTR);
+        shade.setVisibility(Dashboard.dim(night, hour)
             ? View.VISIBLE : View.GONE);
         clock.setText(time);
         clock.setContentDescription(time + (english ? ", display settings" : "، إعدادات العرض"));
@@ -228,6 +313,7 @@ public class MainActivity extends Activity implements LocationListener {
     private final Runnable tick = new Runnable() {
         public void run() {
             update();
+            media.refresh(english);
             handler.postDelayed(this, 1000);
         }
     };
@@ -246,6 +332,10 @@ public class MainActivity extends Activity implements LocationListener {
         super.onResume();
         updates.resume();
         active = true;
+        IntentFilter screenOn = new IntentFilter(Intent.ACTION_SCREEN_ON);
+        if (Build.VERSION.SDK_INT >= 33) registerReceiver(displayWake, screenOn, Context.RECEIVER_NOT_EXPORTED);
+        else registerReceiver(displayWake, screenOn);
+        showIntro();
         getWindow().getDecorView().setSystemUiVisibility(5894);
         minute = -1;
         tick.run();
@@ -258,6 +348,9 @@ public class MainActivity extends Activity implements LocationListener {
     @Override protected void onPause() {
         updates.pause();
         active = false;
+        unregisterReceiver(displayWake);
+        handler.removeCallbacks(hideIntro);
+        hideIntro.run();
         handler.removeCallbacks(tick);
         if (gps != null) gps.removeUpdates(this);
         clearFix();

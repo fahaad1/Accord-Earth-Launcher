@@ -29,6 +29,12 @@ public class DashboardTest {
         expect("—", -1, 0);
         expect("—", Float.NaN, 0);
         expect("—", Float.POSITIVE_INFINITY, 0);
+        if (!Dashboard.clock(0, 5, false).equals("12:05 ص")
+                || !Dashboard.clock(12, 0, false).equals("12:00 م")
+                || !Dashboard.clock(21, 35, false).equals("9:35 م")
+                || !Dashboard.clock(11, 59, true).equals("11:59 AM")
+                || !Dashboard.clock(23, 9, true).equals("11:09 PM"))
+            throw new AssertionError("12-hour clock");
         for (int hour = 0; hour < 24; hour++) {
             if (Dashboard.dim(0, hour) == (hour >= 6 && hour <= 17)
                     || Dashboard.dim(1, hour) || !Dashboard.dim(2, hour))
@@ -43,6 +49,9 @@ public class DashboardTest {
                 float r = Dashboard.radius(w,h,level);
                 float c = Dashboard.clockSize(w,h,level);
                 float center = (level < 2 ? .68f : .78f)*w;
+                float mottoLine = h * .89f + Dashboard.baseSize(w, h) / 2;
+                if (Dashboard.globeLeft(w, h, level, mottoLine) <= w * .36f)
+                    throw new AssertionError("speed label crosses globe");
                 if (r <= prev || center-r < .36f*w-.01f ||
                         (level < 2 && (center+r > w || 2*r > h)) ||
                         c <= prevClock || c*3.5 > .36*w || c*1.4 > .22*h)

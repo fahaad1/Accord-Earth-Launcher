@@ -216,7 +216,7 @@ final class Panels {
     }
 
     void settings(boolean english,String name,int globe,int clock,int night,Update update,
-                  Runnable car,Runnable language,Runnable gps,Runnable home,Runnable apps,Runnable check) {
+                  Runnable car,Runnable language,Runnable gps,Runnable home,Runnable apps,Runnable check,Runnable media) {
         start(english,t("إعدادات العرض","Display settings"),()->{});
         LinearLayout top=row(body);
         button(top,name,1.5f,60,()->{close();car.run();}).setContentDescription(t("ماركة السيارة","Car make")+" "+name);
@@ -230,6 +230,7 @@ final class Panels {
             new String[]{"تلقائي","إيقاف","تشغيل"},night,update);
         body.addView(text(t("التعتيم التلقائي من ٦ مساءً إلى ٦ صباحًا","Auto dims the dashboard from 6 PM to 6 AM"),15,MUTED),-1,px(41));
         button(row(body),t("فحص التحديثات","Check for updates"),1,52,()->{close();check.run();});
+        button(row(body),t("صلاحية بطاقة الصوت","Media card access"),1,52,()->{close();media.run();});
         LinearLayout bar=row(root);
         button(bar,t("الواجهة الرئيسية","Home app"),1.4f,52,()->{close();home.run();});
         button(bar,t("التطبيقات","Apps"),1,52,()->{close();apps.run();});
