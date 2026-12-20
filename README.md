@@ -6,6 +6,10 @@
 
 ![واجهة Orbit Dash الليلية على شاشة هوندا أكورد 2022](docs/Orbit-Night.jpg)
 
+**Release and compatibility update · 20 December 2026**
+
+Orbit Dash is an Arabic and English launcher for Android car head units. It displays GPS speed, Gregorian and Hijri dates, and a choice of 30 vehicle makes. GitHub recorded 9 APK downloads across [four preview releases](https://github.com/fahaad1/Accord-Earth-Launcher/releases) (v0.6 to v0.9), including 3 for v0.9. [Automated tests](https://github.com/fahaad1/Accord-Earth-Launcher/blob/v0.9/checks/DashboardTest.java) check GPS readings and layout calculations at 10 resolutions and three scale settings. The next step is to use [head unit compatibility reports](https://github.com/fahaad1/Accord-Earth-Launcher/issues/2) to reproduce problems such as clipped Arabic text and stale GPS readings after sleep, then add regression tests for them.
+
 <details>
 <summary>إعدادات العرض على شاشة السيارة · Display settings</summary>
 
